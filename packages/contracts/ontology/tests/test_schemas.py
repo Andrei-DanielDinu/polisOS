@@ -39,6 +39,11 @@ class SchemaTests(unittest.TestCase):
             "policy.v1.schema.json",
             "process.v1.schema.json",
             "metric.v1.schema.json",
+            "account.v1.schema.json",
+            "consent-grant.v1.schema.json",
+            "mandate.v1.schema.json",
+            "service.v1.schema.json",
+            "evidence-item.v1.schema.json",
         ):
             with self.subTest(schema=name):
                 Draft202012Validator.check_schema(load(name))
@@ -58,6 +63,11 @@ class SchemaTests(unittest.TestCase):
                 "policy.v1.schema.json",
                 "process.v1.schema.json",
                 "metric.v1.schema.json",
+                "account.v1.schema.json",
+                "consent-grant.v1.schema.json",
+                "mandate.v1.schema.json",
+                "service.v1.schema.json",
+                "evidence-item.v1.schema.json",
             )
         ]
         self.assertEqual(len(ids), len(set(ids)))
@@ -321,6 +331,109 @@ class SchemaTests(unittest.TestCase):
         sanction["sanction_use"] = True
         with self.assertRaises(Exception):
             validator(schema).validate(sanction)
+
+    def test_account_is_not_a_legal_identity(self) -> None:
+        schema = load("account.v1.schema.json")
+        valid = {
+            "id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+            "status": "active",
+            "mfa_enabled": True,
+            "created_at": NOW,
+        }
+        validator(schema).validate(valid)
+        bad_status = dict(valid)
+        bad_status["status"] = "verified"
+        with self.assertRaises(Exception):
+            validator(schema).validate(bad_status)
+        dossier = dict(valid)
+        dossier["legal_name"] = "Andrei"
+        with self.assertRaises(Exception):
+            validator(schema).validate(dossier)
+
+    def test_consent_withdrawal_requires_timestamp(self) -> None:
+        schema = load("consent-grant.v1.schema.json")
+        base = {
+            "id": "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee",
+            "person_id": PERSON,
+            "purpose": "Service demand research",
+            "scope": "Monthly aggregate service demand only",
+            "version": 1,
+            "granted_at": NOW,
+            "status": "active",
+        }
+        validator(schema).validate(base)
+        withdrawn = dict(base)
+        withdrawn["status"] = "withdrawn"
+        with self.assertRaises(Exception):
+            validator(schema).validate(withdrawn)
+        withdrawn["withdrawn_at"] = NOW
+        validator(schema).validate(withdrawn)
+
+    def test_revoked_mandate_requires_timestamp(self) -> None:
+        schema = load("mandate.v1.schema.json")
+        base = {
+            "id": "ffffffff-ffff-4fff-8fff-ffffffffffff",
+            "institution_id": INST,
+            "source": "Law 1/2026",
+            "scope": "Water service coordination",
+            "valid_from": "2026-01-01",
+            "responsible_body": "Local council",
+            "status": "active",
+            "created_at": NOW,
+        }
+        validator(schema).validate(base)
+        revoked = dict(base)
+        revoked["status"] = "revoked"
+        with self.assertRaises(Exception):
+            validator(schema).validate(revoked)
+        revoked["revoked_at"] = NOW
+        validator(schema).validate(revoked)
+
+    def test_service_never_grants_entitlement(self) -> None:
+        schema = load("service.v1.schema.json")
+        base = {
+            "id": "12121212-1212-4212-8212-121212121212",
+            "name": "Winter food support",
+            "owner_organisation_id": ORG,
+            "description": "Seasonal food support for registered residents.",
+            "eligibility": "Registered residents below the local threshold.",
+            "access_path": "Commune office, weekdays",
+            "status": "active",
+            "grants_entitlement": False,
+            "created_at": NOW,
+        }
+        validator(schema).validate(base)
+        invalid = dict(base)
+        invalid["grants_entitlement"] = True
+        with self.assertRaises(Exception):
+            validator(schema).validate(invalid)
+
+    def test_evidence_verified_and_corrected_states(self) -> None:
+        schema = load("evidence-item.v1.schema.json")
+        base = {
+            "id": "13131313-1313-4313-8313-131313131313",
+            "source": "Commune register",
+            "method": "Aggregate count of registered households",
+            "collected_at": NOW,
+            "license": "unknown",
+            "uncertainty": {"method": "none"},
+            "correction_history": [],
+            "status": "unverified",
+            "created_at": NOW,
+        }
+        validator(schema).validate(base)
+        verified = dict(base)
+        verified["status"] = "verified"
+        with self.assertRaises(Exception):
+            validator(schema).validate(verified)
+        verified["verified_at"] = NOW
+        validator(schema).validate(verified)
+        corrected = dict(base)
+        corrected["status"] = "corrected"
+        with self.assertRaises(Exception):
+            validator(schema).validate(corrected)
+        corrected["correction_history"] = [{"at": NOW, "note": "Count revised from 148 to 150."}]
+        validator(schema).validate(corrected)
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polisos:ontology:consent-grant:v1",
+  "title": "ConsentGrant",
+  "description": "One purpose-specific, revocable consent. Purposes are not bundled; withdrawal is recorded with a timestamp.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "person_id", "purpose", "scope", "version", "granted_at", "status"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "person_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 200,
+      "description": "A single purpose. Do not bundle multiple purposes into one grant."
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 1000,
+      "description": "What data or processing the grant covers."
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "description": "Version of the consent text the person agreed to."
+    },
+    "granted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "withdrawn_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "withdrawn", "expired"]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"status": {"const": "withdrawn"}},
+        "required": ["status"]
+      },
+      "then": {"required": ["withdrawn_at"]}
+    }
+  ]
+}

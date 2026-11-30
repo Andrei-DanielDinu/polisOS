@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polisos:ontology:service:v1",
+  "title": "Service",
+  "description": "A public or civic offering in a directory. A directory entry does not grant entitlement or decide eligibility.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "owner_organisation_id", "description", "eligibility", "access_path", "status", "grants_entitlement", "created_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 200
+    },
+    "owner_organisation_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 2000
+    },
+    "eligibility": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 1000,
+      "description": "Published eligibility information; not an automated decision."
+    },
+    "access_path": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 500,
+      "description": "How to access the service: URL, office, phone or procedure reference."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "paused", "retired"]
+    },
+    "grants_entitlement": {
+      "const": false,
+      "description": "A directory entry never grants entitlement."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polisos:ontology:account:v1",
+  "title": "Account",
+  "description": "Authentication and security status. An account is not a legal identity, eligibility record or public profile.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "status", "mfa_enabled", "created_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "person_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Optional link to a Person; linking is a choice, not a requirement."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "locked", "closed"]
+    },
+    "mfa_enabled": {
+      "type": "boolean"
+    },
+    "last_auth_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

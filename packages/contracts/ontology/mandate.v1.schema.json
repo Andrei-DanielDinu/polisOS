@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polisos:ontology:mandate:v1",
+  "title": "Mandate",
+  "description": "A legal source, scope, validity window and accountable body. The platform cannot create a mandate.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "institution_id", "source", "scope", "valid_from", "responsible_body", "status", "created_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "institution_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 500,
+      "description": "Authoritative legal or constitutional source."
+    },
+    "source_uri": {
+      "type": "string",
+      "format": "uri"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 1000
+    },
+    "valid_from": {
+      "type": "string",
+      "format": "date"
+    },
+    "valid_to": {
+      "type": "string",
+      "format": "date"
+    },
+    "responsible_body": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 200
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "expired", "revoked"]
+    },
+    "revoked_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"status": {"const": "revoked"}},
+        "required": ["status"]
+      },
+      "then": {"required": ["revoked_at"]}
+    }
+  ]
+}
