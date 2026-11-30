@@ -90,5 +90,30 @@ def load_scenario(path: str | Path | None = None) -> tuple[Community, dict[str, 
             "energy_kwh_per_household_month": float(config["demand"]["energy_kwh_per_household_month"]),
         },
         ledger=ledger,
+        seasonality=config.get("seasonality", {}),
+        storage_capacity={
+            "food": float(config.get("storage_capacity", {}).get("food", float("inf"))),
+            "water": float(config.get("storage_capacity", {}).get("water", float("inf"))),
+            "energy": float(config.get("storage_capacity", {}).get("energy", float("inf"))),
+        },
+        spoilage={
+            "food": float(config.get("spoilage", {}).get("food", 0.0)),
+            "water": float(config.get("spoilage", {}).get("water", 0.0)),
+            "energy": float(config.get("spoilage", {}).get("energy", 0.0)),
+        },
+        elasticity={
+            "food": float(config.get("elasticity", {}).get("food", 0.0)),
+            "water": float(config.get("elasticity", {}).get("water", 0.0)),
+            "energy": float(config.get("elasticity", {}).get("energy", 0.0)),
+        },
+        compliance_fraction={
+            "baseline": 0.0,
+            "market": 0.0,
+            "negotiated": float(config.get("compliance_fraction", {}).get("negotiated", 0.0)),
+            "indicative": float(config.get("compliance_fraction", {}).get("indicative", 0.0)),
+            "binding": float(config.get("compliance_fraction", {}).get("binding", 0.0)),
+            "adaptive": float(config.get("compliance_fraction", {}).get("adaptive", 0.0)),
+        },
+        shocks=list(config.get("shocks", [])),
     )
     return community, config

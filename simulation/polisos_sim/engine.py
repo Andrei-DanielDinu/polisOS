@@ -21,6 +21,27 @@ ADAPTIVE_THRESHOLD = 0.95
 PRICE_STEP = 0.10
 
 
+def _active_shocks(community: Community):
+    for shock in community.shocks:
+        start = int(shock.get("month", 0))
+        duration = int(shock.get("duration", 1))
+        if start <= community.month < start + duration:
+            yield shock
+
+
+def _shock_mult(community: Community, sector: str, key: str) -> float:
+    value = 1.0
+    for shock in _active_shocks(community):
+        if shock.get("sector") in (sector, "*"):
+            value *= float(shock.get(key, 1.0))
+    return value
+
+
+def _season_mult(community: Community, sector: str, kind: str) -> float:
+    series = community.seasonality.get(f"{sector}_{kind}", [1.0] * 12)
+    return float(series[community.month % 12])
+
+
 def _sector_enterprises(community: Community, sector: str):
     return [e for e in community.enterprises if e.sector == sector]
 
@@ -95,9 +116,11 @@ def _produce(
         allocated = hours[enterprise.id]
         enterprise.hours_worked = allocated
         output = min(enterprise.capacity, allocated / enterprise.labour_per_unit)
+        output *= _season_mult(community, enterprise.sector, "production")
+        output *= _shock_mult(community, enterprise.sector, "production_mult")
         if mode == "negotiated" or enterprise.sector in binding:
             output = min(output, targets[enterprise.sector])
-        enterprise.produced = max(0.0, output)
+        enterprise.produced = max(0.0, min(enterprise.capacity, output))
         produced[enterprise.sector] = produced.get(enterprise.sector, 0.0) + enterprise.produced
     return produced
 
@@ -140,7 +163,12 @@ def step(
         raise ValueError(f"unknown mode: {mode}")
 
     demand = community.demand()
+    for sector in PRIORITY:
+        demand[sector] = demand.get(sector, 0.0) * _shock_mult(community, sector, "demand_mult")
     available = community.available_hours(employment_rate, hours_per_month)
+    available *= max(0.0, 1.0 - community.compliance_fraction.get(mode, 0.0))
+    for sector in PRIORITY:
+        community.stocks[sector] = community.stocks.get(sector, 0.0) * (1.0 - community.spoilage.get(sector, 0.0))
     targets = _targets(community, demand, mode)
     produced = _produce(community, targets, available, mode)
 
@@ -157,11 +185,20 @@ def step(
         deficit = max(0.0, need - take)
         imported[sector] = deficit
         exported[sector] = 0.0
-        community.stocks[sector] = supply + deficit - take - exported[sector]
+        # Imports are consumed in the same month; they must not accumulate as stock.
+        stock_after = supply - take
+        cap = community.storage_capacity.get(sector, float("inf"))
+        if stock_after > cap:
+            exported[sector] = stock_after - cap
+            stock_after = cap
+        community.stocks[sector] = stock_after
 
     payment = sum(consumed[s] * community.prices[s] for s in consumed)
     wages = sum(e.hours_worked for e in community.enterprises) * community.wage
-    import_cost = sum(imported[s] * community.external_prices[s] for s in imported)
+    import_cost = sum(
+        imported[s] * community.external_prices[s] * _shock_mult(community, s, "import_price_mult")
+        for s in imported
+    )
     export_revenue = sum(
         exported[s] * community.external_prices[s] * community.export_discount for s in exported
     )
@@ -183,6 +220,8 @@ def step(
     row = {
         "month": community.month,
         "mode": mode,
+        "season_month": community.month % 12,
+        "compliance_fraction": community.compliance_fraction.get(mode, 0.0),
         "population": community.population,
         "available_hours": available,
         "hours_worked": sum(e.hours_worked for e in community.enterprises),

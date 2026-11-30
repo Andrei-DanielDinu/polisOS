@@ -73,12 +73,26 @@ class Community:
     ledger: Ledger
     base_prices: dict[str, float] = field(default_factory=dict)
     last_coverage: dict[str, float] = field(default_factory=dict)
+    seasonality: dict[str, list[float]] = field(default_factory=dict)
+    storage_capacity: dict[str, float] = field(default_factory=dict)
+    spoilage: dict[str, float] = field(default_factory=dict)
+    elasticity: dict[str, float] = field(default_factory=dict)
+    compliance_fraction: dict[str, float] = field(default_factory=dict)
+    shocks: list[dict[str, Any]] = field(default_factory=list)
     month: int = 0
     history: list[dict[str, Any]] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         if not self.base_prices:
             self.base_prices = dict(self.prices)
+        if not self.storage_capacity:
+            self.storage_capacity = {s: float("inf") for s in ("food", "water", "energy")}
+        if not self.spoilage:
+            self.spoilage = {s: 0.0 for s in ("food", "water", "energy")}
+        if not self.elasticity:
+            self.elasticity = {s: 0.0 for s in ("food", "water", "energy")}
+        if not self.compliance_fraction:
+            self.compliance_fraction = {m: 0.0 for m in ("baseline", "market", "negotiated", "indicative", "binding", "adaptive")}
 
     # ---- derived quantities -------------------------------------------------
 
@@ -96,11 +110,21 @@ class Community:
         persons = self.population
         households = len(self.households)
         kcal = persons * self.demand_config["kcal_per_person_day"] * 30.0
-        return {
+        base = {
             "food": kcal / self.kcal_per_kg,
             "water": persons * self.demand_config["water_litres_per_person_day"] * 30.0 / 1000.0,
             "energy": households * self.demand_config["energy_kwh_per_household_month"],
         }
+        month = self.month % 12
+        out: dict[str, float] = {}
+        for sector, value in base.items():
+            seasonal = self.seasonality.get(f"{sector}_demand", [1.0] * 12)[month]
+            price = self.prices.get(sector, 0.0)
+            base_price = self.base_prices.get(sector, price) or price
+            elasticity = self.elasticity.get(sector, 0.0)
+            price_factor = (price / base_price) ** elasticity if elasticity and base_price else 1.0
+            out[sector] = value * seasonal * price_factor
+        return out
 
     def household_cash(self) -> float:
         return sum(h.cash for h in self.households)

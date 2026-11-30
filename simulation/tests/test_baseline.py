@@ -37,12 +37,7 @@ class BaselineTests(unittest.TestCase):
         initial = dict(self.community.stocks)
         row = step(self.community, self.employment, self.hours)
         for sector in ("food", "water", "energy"):
-            expected = (
-                initial[sector]
-                + row["produced"][sector]
-                + row["imported"][sector]
-                - row["consumed"][sector]
-            )
+            expected = initial[sector] + row["produced"][sector] - row["consumed"][sector]
             self.assertAlmostEqual(row["stocks"][sector], expected, places=6)
 
     def test_no_negative_stocks(self) -> None:

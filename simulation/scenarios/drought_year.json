@@ -1,0 +1,55 @@
+{
+  "name": "drought-year-alba-synthetic",
+  "description": "Synthetic seasonality, storage and shock scenario. All values are assumptions, not measurements.",
+  "months": 24,
+  "population": {
+    "persons": 150,
+    "age_shares": {"under15": 0.146, "working": 0.638, "over65": 0.216},
+    "employment_rate": 0.62,
+    "hours_per_month": 160
+  },
+  "households": {"count": 55},
+  "demand": {
+    "kcal_per_person_day": 2200,
+    "food_kcal_per_kg": 3000,
+    "water_litres_per_person_day": 150,
+    "energy_kwh_per_household_month": 120
+  },
+  "prices": {
+    "food_per_kg": 12.0,
+    "water_per_m3": 8.0,
+    "energy_per_kwh": 1.2,
+    "wage_per_hour": 13.5
+  },
+  "external": {
+    "food_per_kg": 14.0,
+    "water_per_m3": 10.0,
+    "energy_per_kwh": 1.5,
+    "export_discount": 0.8
+  },
+  "initial_stocks": {"food_kg": 500.0, "water_m3": 50.0, "energy_kwh": 500.0},
+  "storage_capacity": {"food": 4000.0, "water": 800.0, "energy": 7000.0},
+  "spoilage": {"food": 0.03, "water": 0.0, "energy": 0.0},
+  "elasticity": {"food": -0.15, "water": -0.10, "energy": -0.10},
+  "compliance_fraction": {"negotiated": 0.02, "indicative": 0.05, "binding": 0.08, "adaptive": 0.04},
+  "seasonality": {
+    "food_production": [0.20, 0.20, 0.40, 0.70, 1.00, 1.20, 1.30, 1.20, 1.00, 0.70, 0.40, 0.30],
+    "water_production": [0.90, 0.90, 1.00, 1.00, 1.00, 0.90, 0.80, 0.80, 0.90, 1.00, 1.00, 0.90],
+    "energy_production": [0.60, 0.70, 0.90, 1.10, 1.30, 1.40, 1.40, 1.30, 1.10, 0.90, 0.70, 0.60],
+    "food_demand": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+    "water_demand": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+    "energy_demand": [1.30, 1.20, 1.00, 0.80, 0.70, 0.90, 1.20, 1.20, 0.90, 0.90, 1.10, 1.30]
+  },
+  "shocks": [
+    {"month": 5, "duration": 3, "sector": "food", "production_mult": 0.50},
+    {"month": 6, "duration": 2, "sector": "water", "production_mult": 0.60},
+    {"month": 8, "duration": 2, "sector": "energy", "import_price_mult": 1.80},
+    {"month": 10, "duration": 1, "sector": "*", "demand_mult": 1.10}
+  ],
+  "enterprises": [
+    {"id": "food-coop", "sector": "food", "capacity": 3000.0, "labour_per_unit": 0.5},
+    {"id": "water-utility", "sector": "water", "capacity": 600.0, "labour_per_unit": 1.0},
+    {"id": "energy-coop", "sector": "energy", "capacity": 6000.0, "labour_per_unit": 0.3}
+  ],
+  "initial_cash": {"households": 120000.0, "pool": 100000.0}
+}
