@@ -5,6 +5,7 @@ This folder is the Obsidian vault content and the Git-versioned system specifica
 ## Chapters
 
 - [Project status brief for agents](status/PROJECT_STATUS_BRIEF.md)
+- [Coordination plan and atomic backlog](programme/COORDINATION_PLAN.md)
 - [System blueprint](system/README.md)
 - [National operating picture and service map](system/operating-picture/README.md)
 - [National capacity and business feasibility](business-planning/README.md)
