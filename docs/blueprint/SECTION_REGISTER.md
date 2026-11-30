@@ -56,7 +56,7 @@ This register implements ADR-015 follow-up 2. It records what each blueprint sec
 | 28 | Policy Evaluation | **Unresolved** | No matching artefact; not evaluated against the codebase. |
 | 29 | Scientific Epistemology | **Unresolved** | No matching artefact; not evaluated against the codebase. |
 | 30 | Continuous Improvement | **Unresolved** | No matching artefact; not evaluated against the codebase. |
-| 31 | Software Architecture Principle | **Adopted** | `docs/architecture/README.md` mandates independently deployable domain services; three services exist (problem, project, institution). Gap: 3 of 20 domains built; §54 reconciliation pending. |
+| 31 | Software Architecture Principle | **Adopted** | `docs/architecture/README.md` mandates independently deployable domain services; four services exist (problem, project, institution, process). Gap: 4 of 20 domains built; §54 reconciliation pending. |
 | 32 | Domain Communication | **Adopted** | `docs/architecture/README.md` boundary rules plus versioned contracts; no direct cross-service database writes. Gap: command/query separation not formalised. |
 | 33 | Event Model | **Adopted** | `packages/contracts/src/*.schema.json` and the problem-api outbox dispatcher implement versioned facts (ADR-005). Gap: only problem/project events; no schema registry. |
 | 34 | Data Architecture | **Adopted** | `docs/ontology/README.md` defines 22 entities; all 22 plus Asset, Location, Process and Metric have v1 JSON Schemas in `packages/contracts/ontology/`. Gap: code conformity unaudited; 12 operating-picture entities remain proposals. |

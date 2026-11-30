@@ -73,6 +73,22 @@ jobs:
       - name: Typecheck
         run: npm run typecheck --workspace=@polisos/institution-api
 
+  process-api:
+    name: Process API
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install workspace
+        run: npm ci --no-audit --no-fund
+      - name: Test
+        run: npm run test --workspace=@polisos/process-api
+      - name: Typecheck
+        run: npm run typecheck --workspace=@polisos/process-api
+
   governance:
     name: Governance files
     runs-on: ubuntu-latest
