@@ -16,6 +16,7 @@ This folder is the Obsidian vault content and the Git-versioned system specifica
 - [Canonical blueprint v0.7 (v0.1 archived)](blueprint/README.md) · [Section register](blueprint/SECTION_REGISTER.md) · [§§31–43 adjudication](blueprint/ADJUDICATION_31_43.md) · [Invariants register](blueprint/INVARIANTS_REGISTER.md) · [Layout ADR](technology/decisions/ADR-016-repository-layout/README.md)
 - [Core ontology schemas (v1)](../packages/contracts/ontology/README.md)
 - [Institution API (Phase 1 scaffold)](../services/institution-api/README.md)
+- [Synthetic placeholder setting](programme/PLACEHOLDER_SETTING.md)
 - [Source ledger](programme/SOURCE_LEDGER.md)
 - [B-01 feasibility frame and parameter map](programme/B01_FEASIBILITY_FRAME.md)
 - [B-02 working setting and population profile](programme/B02_SETTING_AND_POPULATION.md)
