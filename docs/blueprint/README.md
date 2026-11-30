@@ -29,7 +29,8 @@ The copied files hash-match the originals at import time. The repository copies 
 4. **Specification is not implementation.** The blueprint describes intent; the MVP audit (`docs/programme/MVP_AUDIT.md`) records what actually exists.
 5. **Cite by section.** Use the form `BLUEPRINT-v0.7.md §38.1` so references survive line changes.
 
-## Still to do (ADR-015 follow-ups)
+## Status (ADR-015 follow-ups)
 
-- `SECTION_REGISTER.md`: all 74 sections with bucket classification (adopted / superseded / unresolved).
-- MVP audit cross-references per section where an artefact exists.
+- [x] `SECTION_REGISTER.md` — populated: 77 entries (0–74), **6 adopted, 71 unresolved**.
+- [ ] MVP audit cross-references per section where an artefact exists.
+- [ ] Adjudicate §§31–43 (software architecture, data, events, invariants) before implementation work resumes.

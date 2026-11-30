@@ -12,7 +12,7 @@ This folder is the Obsidian vault content and the Git-versioned system specifica
 - [Risk and unresolved-questions register](programme/RISK_AND_QUESTIONS_REGISTER.md)
 - [Requirements and traceability](programme/REQUIREMENTS_TRACEABILITY.md)
 - [MVP audit](programme/MVP_AUDIT.md)
-- [Canonical blueprint v0.7 (v0.1 archived)](blueprint/README.md)
+- [Canonical blueprint v0.7 (v0.1 archived)](blueprint/README.md) · [Section register](blueprint/SECTION_REGISTER.md)
 - [Source ledger](programme/SOURCE_LEDGER.md)
 - [B-01 feasibility frame and parameter map](programme/B01_FEASIBILITY_FRAME.md)
 - [B-02 working setting and population profile](programme/B02_SETTING_AND_POPULATION.md)
