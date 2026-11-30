@@ -32,7 +32,7 @@
 | U-02 | How are economic mechanisms weighted in Task C (wellbeing, resilience, cost, feasibility)? | Task C design | Pre-registered criteria; deliberative weighting | Claude Opus 4.6 | Before C | Open |
 | U-03 | What legal entity and authority basis could host a pilot? | Any real-world pilot | NGO; municipal partnership; research programme | Project owner + legal review | Before pilot | Open |
 | U-04 | Is the blueprint copied into `docs/blueprint/` or vendored at a stable path? | ADR-015 follow-up 1; contributor access | Copy v0.7 + archive v0.1; submodule; external pin | Hermes | Before Task B numbers | Open |
-| U-05 | Does programme work live on `main` or a long-lived branch? | Branch strategy; review flow | Programme branch with PRs; main with feature branches | Project owner | This week | Open |
+| U-05 | Does programme work live on `main` or a long-lived branch? | Branch strategy; review flow | Resolved: trunk-based, `main` integration, package branches (D-019) | Project owner | 2026-11-30 | **Decided (D-019)** |
 | U-06 | What Prisma migration policy applies before production? | Service changes; deploy | Reviewed migrations; expand/contract; schema review gate | Claude Sonnet 4.6 | Before first deploy | Open |
 | U-07 | What evidence threshold counts as a "validated" simulation? | Task D acceptance | Out-of-sample backtest; sensitivity suite; independent review | Claude Opus 4.6 | Before D | Open |
 | U-08 | What accessibility baseline must Stage 1 meet? | Public release; legal compliance | WCAG 2.2 AA; national accessibility law; audit | Claude Sonnet 4.6 | Before Stage 1 | Open |
@@ -40,5 +40,5 @@
 ## 3. Review cadence
 
 - Risks reviewed at every Task A artefact merge and before each Task B package.
-- U-01, U-04 and U-05 are blocking; everything else can proceed in parallel.
+- U-01 and U-04 remain blocking; U-05 is decided (D-019). Everything else can proceed in parallel.
 - A risk that materialises becomes a decision record and, if it invalidates an assumption, an update to the assumptions register.

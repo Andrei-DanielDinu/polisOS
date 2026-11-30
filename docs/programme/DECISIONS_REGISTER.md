@@ -27,6 +27,7 @@
 | D-016 | 2026-11-30 | Work proceeds in atomic commits, one distinct capability per commit, with acceptance and rollback. | Large bulk changes per milestone | Agent council | Medium | Accepted | Coordination plan |
 | D-017 | 2026-11-30 | Model routing is cheapest-first: Flash → V4 Pro → Sonnet → Opus, with Opus capped at two calls per workstream. | Frontier model for all work | Agent council | High | Provisional | Coordination plan |
 | D-018 | 2026-11-30 | Unknown section applicability defaults to "unresolved"; unresolved sections cannot govern work. | Assume blueprint sections apply by default | Project owner | Low | Accepted | ADR-015 |
+| D-019 | 2026-11-30 | Trunk-based development with short-lived package branches: `main` is the integration branch; Task A finishes on the current branch, merges via PR, then each atomic package gets `programme/<id>-<slug>` with its own PR. No long-lived parallel branch. | Long-lived programme branch; direct commits to main; per-domain branches | Project owner | Medium | Accepted | U-05; coordination plan |
 
 ## Superseded or replaced
 
@@ -35,7 +36,6 @@ None yet. D-017 is explicitly provisional and should be revisited after the firs
 ## Decisions pending (not yet taken)
 
 - Geographic/environmental setting for the 150-person reference community (blocks B-01).
-- Whether the programme works directly on `main` or a long-lived programme branch.
 - Whether the blueprint is copied into `docs/blueprint/` or vendored externally (ADR-015 follow-up 1).
 - Production migration policy for Prisma (development currently applies schema on startup).
 
