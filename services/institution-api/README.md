@@ -40,7 +40,7 @@ PERSISTENCE=prisma DATABASE_URL="postgresql://..." INGEST_TOKEN="..." npm run de
 
 `prisma/migrations/20261130000000_init/migration.sql` creates `institutions` and the append-only `institution_ingestions` audit table.
 
-**What is verified:** the adapter is unit-tested against a fake Prisma client (mapping, duplicates, audit round-trip). CI starts PostgreSQL and applies the migration. **What is not:** no live database was available on the development machine; a real end-to-end run against Postgres is still unverified locally.
+**What is verified:** the adapter is unit-tested against a fake client, and CI starts PostgreSQL, applies the migration and runs `tests/prisma-live.test.ts` against the real database. **What is not:** this machine has no running PostgreSQL/Docker, so the live test executes only in CI, not locally.
 
 ## Contract alignment
 
