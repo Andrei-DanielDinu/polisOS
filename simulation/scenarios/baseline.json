@@ -1,0 +1,37 @@
+{
+  "name": "baseline-alba-synthetic",
+  "description": "Synthetic baseline for a 150-person rural community. Every value is a labelled assumption, not a measurement.",
+  "months": 12,
+  "population": {
+    "persons": 150,
+    "age_shares": {"under15": 0.146, "working": 0.638, "over65": 0.216},
+    "employment_rate": 0.62,
+    "hours_per_month": 160
+  },
+  "households": {"count": 55},
+  "demand": {
+    "kcal_per_person_day": 2200,
+    "food_kcal_per_kg": 3000,
+    "water_litres_per_person_day": 150,
+    "energy_kwh_per_household_month": 120
+  },
+  "prices": {
+    "food_per_kg": 12.0,
+    "water_per_m3": 8.0,
+    "energy_per_kwh": 1.2,
+    "wage_per_hour": 13.5
+  },
+  "external": {
+    "food_per_kg": 14.0,
+    "water_per_m3": 10.0,
+    "energy_per_kwh": 1.5,
+    "export_discount": 0.8
+  },
+  "initial_stocks": {"food_kg": 500.0, "water_m3": 50.0, "energy_kwh": 500.0},
+  "enterprises": [
+    {"id": "food-coop", "sector": "food", "capacity": 3000.0, "labour_per_unit": 0.5},
+    {"id": "water-utility", "sector": "water", "capacity": 600.0, "labour_per_unit": 1.0},
+    {"id": "energy-coop", "sector": "energy", "capacity": 6000.0, "labour_per_unit": 0.3}
+  ],
+  "initial_cash": {"households": 120000.0, "pool": 100000.0}
+}
