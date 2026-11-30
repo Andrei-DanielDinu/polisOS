@@ -1,0 +1,198 @@
+"""Schema validity and instance tests for the v1 core ontology."""
+from __future__ import annotations
+
+import json
+import unittest
+from pathlib import Path
+
+from jsonschema import Draft202012Validator, FormatChecker
+
+ROOT = Path(__file__).resolve().parents[1]
+PERSON = "11111111-1111-4111-8111-111111111111"
+ORG = "22222222-2222-4222-8222-222222222222"
+INST = "33333333-3333-4333-8333-333333333333"
+PROBLEM = "44444444-4444-4444-8444-444444444444"
+PROJECT = "55555555-5555-4555-8555-555555555555"
+EVENT = "66666666-6666-4666-8666-666666666666"
+NOW = "2026-11-30T12:00:00Z"
+
+
+def load(name: str) -> dict:
+    return json.loads((ROOT / name).read_text(encoding="utf-8"))
+
+
+def validator(schema: dict) -> Draft202012Validator:
+    return Draft202012Validator(schema, format_checker=FormatChecker())
+
+
+class SchemaTests(unittest.TestCase):
+    def test_all_schemas_are_valid_draft_2020_12(self) -> None:
+        for name in (
+            "person.v1.schema.json",
+            "organisation.v1.schema.json",
+            "institution.v1.schema.json",
+            "problem.v1.schema.json",
+            "project.v1.schema.json",
+            "domain-event.v1.schema.json",
+        ):
+            with self.subTest(schema=name):
+                Draft202012Validator.check_schema(load(name))
+
+    def test_ids_are_unique(self) -> None:
+        ids = [
+            load(n)["$id"]
+            for n in (
+                "person.v1.schema.json",
+                "organisation.v1.schema.json",
+                "institution.v1.schema.json",
+                "problem.v1.schema.json",
+                "project.v1.schema.json",
+                "domain-event.v1.schema.json",
+            )
+        ]
+        self.assertEqual(len(ids), len(set(ids)))
+
+    def test_person_valid_and_rejects_rank(self) -> None:
+        schema = load("person.v1.schema.json")
+        validator(schema).validate(
+            {
+                "id": PERSON,
+                "display_name": "Andrei",
+                "locale": "ro-RO",
+                "created_at": NOW,
+            }
+        )
+        with self.assertRaises(Exception):
+            validator(schema).validate({"id": PERSON, "created_at": NOW, "rank": 1})
+        with self.assertRaises(Exception):
+            validator(schema).validate({"id": "not-a-uuid", "created_at": NOW})
+
+    def test_organisation_valid(self) -> None:
+        validator(load("organisation.v1.schema.json")).validate(
+            {
+                "id": ORG,
+                "name": "Example Cooperative",
+                "kind": "cooperative",
+                "status": "active",
+                "created_at": NOW,
+            }
+        )
+
+    def test_institution_requires_mandate_source(self) -> None:
+        schema = load("institution.v1.schema.json")
+        valid = {
+            "id": INST,
+            "organisation_id": ORG,
+            "name": "Example Institution",
+            "mandate": {
+                "source": "Law 1/2026",
+                "scope": "Water service coordination",
+                "valid_from": "2026-01-01",
+                "responsible_body": "Local council",
+            },
+            "verified": True,
+            "created_at": NOW,
+        }
+        validator(schema).validate(valid)
+        invalid = dict(valid)
+        invalid["mandate"] = {
+            "scope": "Water service coordination",
+            "valid_from": "2026-01-01",
+            "responsible_body": "Local council",
+        }
+        with self.assertRaises(Exception):
+            validator(schema).validate(invalid)
+
+    def test_problem_status_enum(self) -> None:
+        schema = load("problem.v1.schema.json")
+        valid = {
+            "id": PROBLEM,
+            "title": "Winter food access",
+            "description": "Seasonal shortage of affordable vegetables in the commune.",
+            "scope": {"description": "Commune, winter months"},
+            "affected_scope": "Approximately 150 residents",
+            "status": "reported",
+            "created_at": NOW,
+        }
+        validator(schema).validate(valid)
+        invalid = dict(valid)
+        invalid["status"] = "scored"
+        with self.assertRaises(Exception):
+            validator(schema).validate(invalid)
+
+    def test_project_requires_charter_and_expiring_roles(self) -> None:
+        schema = load("project.v1.schema.json")
+        valid = {
+            "id": PROJECT,
+            "title": "Community storage",
+            "objective": "Increase winter food storage capacity.",
+            "charter": "Scope: storage only. Success: 30-day buffer.",
+            "owner_id": PERSON,
+            "status": "approved",
+            "milestones": [
+                {
+                    "id": PROJECT,
+                    "title": "Site survey",
+                    "due_date": "2026-12-15",
+                    "status": "pending",
+                }
+            ],
+            "roles": [
+                {
+                    "person_id": PERSON,
+                    "role": "coordinator",
+                    "expires_at": "2027-12-31T00:00:00Z",
+                }
+            ],
+            "created_at": NOW,
+        }
+        validator(schema).validate(valid)
+        invalid = dict(valid)
+        invalid["funding"] = {"amount": -1, "currency": "RON"}
+        with self.assertRaises(Exception):
+            validator(schema).validate(invalid)
+        invalid_role = dict(valid)
+        invalid_role["roles"] = [{"person_id": PERSON, "role": "coordinator"}]
+        with self.assertRaises(Exception):
+            validator(schema).validate(invalid_role)
+
+    def test_event_classification_and_type(self) -> None:
+        schema = load("domain-event.v1.schema.json")
+        valid = {
+            "id": EVENT,
+            "type": "ProblemReported",
+            "version": 1,
+            "producer": "problem-api",
+            "occurred_at": NOW,
+            "subject_id": PROBLEM,
+            "classification": "internal",
+            "payload": {"status": "reported"},
+        }
+        validator(schema).validate(valid)
+        bad_class = dict(valid)
+        bad_class["classification"] = "secret"
+        with self.assertRaises(Exception):
+            validator(schema).validate(bad_class)
+        bad_type = dict(valid)
+        bad_type["type"] = "problem_reported"
+        with self.assertRaises(Exception):
+            validator(schema).validate(bad_type)
+
+    def test_event_payload_is_bounded(self) -> None:
+        schema = load("domain-event.v1.schema.json")
+        valid = {
+            "id": EVENT,
+            "type": "ProblemReported",
+            "version": 1,
+            "producer": "problem-api",
+            "occurred_at": NOW,
+            "subject_id": PROBLEM,
+            "classification": "public",
+            "payload": {f"k{i}": i for i in range(21)},
+        }
+        with self.assertRaises(Exception):
+            validator(schema).validate(valid)
+
+
+if __name__ == "__main__":
+    unittest.main()
