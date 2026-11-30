@@ -4,7 +4,11 @@ import {
   DEFINITIONS,
   PROBLEM_TRANSITIONS,
   PROJECT_TRANSITIONS,
-  canTransition
+  PROBLEM_OPTION_STATES,
+  PROBLEM_FROZEN_STATES,
+  canTransition,
+  isTerminal,
+  isOneOf
 } from "../src/index.js";
 
 test("problem transitions are closed over known states", () => {
@@ -28,6 +32,18 @@ test("project transitions are closed over known states", () => {
 test("terminal states cannot transition further", () => {
   assert.equal(canTransition(PROBLEM_TRANSITIONS, "CLOSED", "TRIAGE"), false);
   assert.equal(canTransition(PROJECT_TRANSITIONS, "COMPLETED", "ACTIVE"), false);
+});
+
+test("terminal and state-set helpers agree with the maps", () => {
+  assert.equal(isTerminal(PROBLEM_TRANSITIONS, "CLOSED"), true);
+  assert.equal(isTerminal(PROBLEM_TRANSITIONS, "UNDER_REVIEW"), false);
+  assert.equal(isTerminal(PROJECT_TRANSITIONS, "COMPLETED"), true);
+  assert.equal(isTerminal(PROJECT_TRANSITIONS, "ACTIVE"), false);
+  assert.equal(isOneOf("CLOSED", PROBLEM_FROZEN_STATES), true);
+  assert.equal(isOneOf("UNDER_REVIEW", PROBLEM_FROZEN_STATES), false);
+  for (const state of PROBLEM_OPTION_STATES) {
+    assert.ok(state in PROBLEM_TRANSITIONS, `option state ${state} is unknown`);
+  }
 });
 
 test("definitions carry appeal steps when appeals are available", () => {

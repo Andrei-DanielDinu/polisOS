@@ -28,7 +28,7 @@ Both derive from states and routes that already exist in `problem-api` and `proj
 
 - **No write route.** Definitions change by reviewed code or a decision, not by an unauthenticated POST.
 - **No persistence.** Definitions are code; version history is the git history plus the version field.
-- **Partial wiring only.** `problem-api` consumes the problem transition map; `project-api` uses the project map for authorization. Join/milestone guards still use inline status checks.
+- **Partial wiring only.** `problem-api` uses the shared transition map, option-state set and frozen-state set; `project-api` uses the map for authorization and `isTerminal` for joining. The milestone active-state precondition remains inline.
 
 ## Run and verify
 

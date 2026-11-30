@@ -4,7 +4,7 @@ import { Prisma, PrismaClient, ProblemStatus, Visibility } from "../../../node_m
 import { randomUUID } from "node:crypto";
 import { optionalActor, requireActor, requireRole, requestError } from "./auth.js";
 import { startOutboxDispatcher } from "./outbox.js";
-import { PROBLEM_TRANSITIONS } from "@polisos/process-definitions";
+import { PROBLEM_TRANSITIONS, PROBLEM_OPTION_STATES, PROBLEM_FROZEN_STATES, isOneOf } from "@polisos/process-definitions";
 
 const prisma = new PrismaClient();
 const app = Fastify({
@@ -54,11 +54,9 @@ const transitions = PROBLEM_TRANSITIONS as unknown as Record<
   ProblemStatus,
   readonly ProblemStatus[]
 >;
-const optionStates = new Set<ProblemStatus>([
-  ProblemStatus.UNDER_REVIEW,
-  ProblemStatus.DISCUSSION,
-  ProblemStatus.OPTIONS
-]);
+const optionStates = new Set<ProblemStatus>(
+  PROBLEM_OPTION_STATES as unknown as ProblemStatus[]
+);
 
 function isHttpUrl(value?: string) {
   if (!value) return true;
@@ -276,7 +274,7 @@ app.post<{
   const problem = await prisma.problem.findUnique({ where: { id: request.params.id }, select: { id: true, authorSub: true, visibility: true, status: true } });
   if (!problem) throw requestError(404, "Problem not found.");
   if (problem.visibility === Visibility.PRIVATE && problem.authorSub !== actor.sub) throw requestError(404, "Problem not found.");
-  if (problem.status === ProblemStatus.CLOSED || problem.status === ProblemStatus.PROJECT_PROPOSED) {
+  if (isOneOf(problem.status, PROBLEM_FROZEN_STATES)) {
     throw requestError(409, "This report is closed to new evidence. Use the appeal process if a correction is needed.");
   }
   if (!request.body.consentToSubmit) throw requestError(400, "Confirm the purpose before attaching this source.");

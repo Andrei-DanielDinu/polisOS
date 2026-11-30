@@ -81,6 +81,21 @@ export const PROJECT_TRANSITIONS: Record<string, readonly string[]> = {
   STOPPED: []
 };
 
+export const PROBLEM_OPTION_STATES = ["UNDER_REVIEW", "DISCUSSION", "OPTIONS"] as const;
+export const PROBLEM_FROZEN_STATES = ["CLOSED", "PROJECT_PROPOSED"] as const;
+export const PROJECT_ACTIVE_STATE = "ACTIVE" as const;
+
+export function isTerminal(
+  transitions: Record<string, readonly string[]>,
+  state: string
+): boolean {
+  return (transitions[state]?.length ?? 0) === 0;
+}
+
+export function isOneOf(state: string, values: readonly string[]): boolean {
+  return values.includes(state);
+}
+
 export function canTransition(
   transitions: Record<string, readonly string[]>,
   from: string,

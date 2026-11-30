@@ -13,6 +13,8 @@ The registry must not be a second copy of the state machines. The definitions an
 
 ## Limits
 
-- Definitions are code, not database rows; no write API yet.
+- Definitions are code, not database rows; no write API. Changes go through PR review and a version bump when behaviour changes.
 - Transition maps cover the statuses currently implemented. A new status needs both a map entry and a definition step.
-- This package does not validate that every transition maps to a step name; that mapping remains a review responsibility.
+- `problem-api` uses the shared transition map, option-state set and frozen-state set.
+- `project-api` uses the shared transition map, `canTransition` for authorization and `isTerminal` for joining.
+- The milestone rule (“only ACTIVE projects accept milestones”) remains a state precondition in `project-api`; it is not a transition.
