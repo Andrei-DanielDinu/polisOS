@@ -24,6 +24,7 @@ This folder is the Obsidian vault content and the Git-versioned system specifica
 - [D-01 simulation specification](programme/D01_SIMULATION_SPECIFICATION.md)
 - [D-02 baseline model report](programme/D02_BASELINE_MODEL.md)
 - [D-03 coordination modes report](programme/D03_COORDINATION_MODES.md)
+- [D-04 seasonality and shocks report](programme/D04_SEASONALITY_SHOCKS.md)
 - [System blueprint](system/README.md)
 - [National operating picture and service map](system/operating-picture/README.md)
 - [National capacity and business feasibility](business-planning/README.md)
