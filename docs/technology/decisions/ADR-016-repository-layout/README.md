@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Proposed — D-025 awaiting owner acceptance** |
+| Status | **Accepted — 2026-11-30 (D-025)** |
 | Date | 2026-11-30 |
 | Deciders | Project owner; architecture review |
 | Supersedes | The literal directory prescription of blueprint §35 (not its intent) |
