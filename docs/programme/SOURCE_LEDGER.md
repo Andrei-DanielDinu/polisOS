@@ -34,6 +34,7 @@ Each entry records what the source is, what it covers, when it was accessed, wha
 | S-011 | City Population — Alba communes and localities | City Population (secondary, INS-derived) | https://www.citypopulation.de/en/romania/localities/alba/ | 200; retrieved 2026-11-30 | Alba; census 2011 and 2021 | Commune and village population | Secondary; no area; village figures may lag boundary changes | **Strong evidence (secondary, used in B-02c)** |
 | S-012 | Wikipedia commune pages (Ohaba, Râmeț, Ponor, Întregalde, Ceru-Băcăinți) | Wikimedia | https://en.wikipedia.org | 200; retrieved 2026-11-30 | Alba; area, villages, rivers, roads | Area, village composition, watercourses, road references | Secondary and editable; figures cross-checked against infoboxes, not cadastre | **Secondary evidence (used in B-02c)** |
 | S-013 | OSRM / Nominatim routing | OpenStreetMap contributors | https://router.project-osrm.org; https://nominatim.openstreetmap.org | 200; retrieved 2026-11-30 | Romania road network snapshot | Road distance and duration to Alba Iulia | No traffic, seasonal closure or road-condition model; geocoding may resolve commune centre | **Computed evidence (used in B-02c)** |
+| S-014 | Primăria Comunei Ohaba — official site | Comuna Ohaba | https://comunaohaba.ro/ | 200; retrieved 2026-11-30 | Ohaba; current contact page | Official address, phone, fax, email, public hours | Contact data can change; verify before sending | **Fact (used in B-06/Ohaba)** |
 
 ## 3. Source rules
 
