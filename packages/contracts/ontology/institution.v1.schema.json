@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polisos:ontology:institution:v1",
+  "title": "Institution",
+  "description": "An organisation plus a verified mandate and accountable owner. The platform cannot create the mandate.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "organisation_id", "name", "mandate", "verified", "created_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "organisation_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "The organisation that holds the mandate."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "mandate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "scope", "valid_from", "responsible_body"],
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 3,
+          "description": "Authoritative legal or constitutional source."
+        },
+        "source_uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 3,
+          "description": "What the institution is authorised to decide or do."
+        },
+        "valid_from": {
+          "type": "string",
+          "format": "date"
+        },
+        "valid_to": {
+          "type": "string",
+          "format": "date"
+        },
+        "responsible_body": {
+          "type": "string",
+          "minLength": 2,
+          "description": "Body accountable for the mandate."
+        }
+      }
+    },
+    "verified": {
+      "type": "boolean",
+      "description": "True only when the mandate source and dates have been checked against an authoritative record."
+    },
+    "verified_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

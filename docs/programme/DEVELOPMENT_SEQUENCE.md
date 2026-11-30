@@ -18,7 +18,7 @@ This document reconciles the two: it places the MVP under §74, states where the
 
 | Phase | State | Evidence | Next step |
 |---|---|---|---|
-| 0 — Ontology | **Partial** | `docs/ontology/README.md` defines 22 entities as a Markdown table | Machine-readable schemas for core entities (`Person`, `Organisation`, `Institution`, `Problem`, `Project`, `Event`) |
+| 0 — Ontology | **Partial** | `docs/ontology/README.md` defines 22 entities; six v1 JSON Schemas exist in `packages/contracts/ontology/` | Extend schemas to `Asset`, `Location`, `Policy`, `Process`, `Metric`; then the remaining entities |
 | 1 — Institution registry | **Not started** | No institution service or dataset | Registry of institutions, mandates, budgets, relationships |
 | 2 — Process registry | **Partial** | `problem-api` and `project-api` implement one problem/project workflow | Generalise to a registry of permits, approvals, obligations and appeals |
 | 3 — Public transparency | **Not started** | No budget/procurement/KPI/audit dashboards | Transparency views backed by audit events |

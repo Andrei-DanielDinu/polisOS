@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polisos:ontology:organisation:v1",
+  "title": "Organisation",
+  "description": "A legal or self-described group identity. An organisation does not imply public authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "kind", "status", "created_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["company", "public_body", "ngo", "cooperative", "informal_group", "other"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "inactive", "dissolved"]
+    },
+    "registration_id": {
+      "type": "string",
+      "maxLength": 64,
+      "description": "Optional public registration identifier; not an authority grant."
+    },
+    "parent_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Optional parent organisation."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polisos:ontology:person:v1",
+  "title": "Person",
+  "description": "Optional minimal participant profile. Not a legal identity, not a citizen dossier, and not a source of rank or inferred traits.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "created_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Stable, non-semantic identifier."
+    },
+    "account_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Optional link to an authentication account; linking is a choice."
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "Chosen display name. Not required and not verified."
+    },
+    "locale": {
+      "type": "string",
+      "pattern": "^[a-z]{2}(-[A-Z]{2})?$",
+      "description": "Language/region preference, e.g. ro-RO."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

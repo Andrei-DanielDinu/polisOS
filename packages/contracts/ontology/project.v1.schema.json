@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polisos:ontology:project:v1",
+  "title": "Project",
+  "description": "A time-bounded objective with a charter, owner and milestones. A project does not create permanent rank or authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "objective", "charter", "owner_id", "status", "milestones", "created_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 200
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 1000
+    },
+    "charter": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 5000,
+      "description": "Scope, boundaries and success criteria."
+    },
+    "owner_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Person accountable for delivery."
+    },
+    "problem_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Optional problem this project addresses."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["proposed", "approved", "active", "completed", "cancelled"]
+    },
+    "funding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["amount", "currency"],
+      "properties": {
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      }
+    },
+    "milestones": {
+      "type": "array",
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "status"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 200
+          },
+          "due_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["pending", "in_progress", "completed", "missed", "cancelled"]
+          }
+        }
+      }
+    },
+    "roles": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["person_id", "role", "expires_at"],
+        "properties": {
+          "person_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "role": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Project roles always expire."
+          }
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
