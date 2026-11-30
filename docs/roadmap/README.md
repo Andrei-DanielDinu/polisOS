@@ -16,7 +16,6 @@ The roadmap moves from a documented model to a useful service while keeping the 
 | 5. Bounded institutional integrations | Selected local/sector pilots for services, economy, mobility, health, education, utilities and environment | Legal/security review, service agreement, published data gaps, trained operators and independent outcome evaluation |
 | 6. Scenario analysis and continuous improvement | Compare service hours, workforce pipelines, affordability and supply resilience against measured outcomes | Human authorization, transparent assumptions, affected-group review, cost and distributional analysis, rollback/stop rules |
 | 7. Governance research | Constitutional, legal, institutional, and public deliberation on future governance proposals | Independent legal analysis and democratic deliberation; no implementation based only on platform popularity or technical architecture |
-| 6. Governance research | Constitutional, legal, institutional, and public deliberation on any future governance proposal | Independent legal analysis and democratic deliberation; no implementation based only on platform popularity or technical architecture |
 
 The prior drafts proposed a small-jurisdiction pilot. The current choice is national audience from day one. These are compatible if national access is open from the first release while actual public-service delivery remains bounded, voluntary, and independently evaluated.
 
