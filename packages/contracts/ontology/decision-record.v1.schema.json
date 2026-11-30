@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polisos:ontology:decision-record:v1",
+  "title": "DecisionRecord",
+  "description": "A decision with a named competent decision-maker, authority source and reasons. The record cannot create authority.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "subject_id", "decision_maker", "authority_source", "reasons", "status", "creates_authority", "created_at"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "subject_id": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "decision_maker": { "type": "string", "minLength": 2, "maxLength": 200 },
+    "authority_source": { "type": "string", "minLength": 3, "maxLength": 500 },
+    "reasons": { "type": "string", "minLength": 10, "maxLength": 5000 },
+    "evidence_ids": {
+      "type": "array",
+      "maxItems": 100,
+      "items": { "type": "string", "format": "uuid" }
+    },
+    "status": { "type": "string", "enum": ["proposed", "decided", "appealed", "superseded"] },
+    "decided_at": { "type": "string", "format": "date-time" },
+    "review_at": { "type": "string", "format": "date" },
+    "creates_authority": {
+      "const": false,
+      "description": "The platform records decisions; it does not create authority."
+    },
+    "created_at": { "type": "string", "format": "date-time" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "enum": ["decided", "appealed", "superseded"] } },
+        "required": ["status"]
+      },
+      "then": { "required": ["decided_at"] }
+    }
+  ]
+}

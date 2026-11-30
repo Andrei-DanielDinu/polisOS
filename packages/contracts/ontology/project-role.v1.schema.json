@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polisos:ontology:project-role:v1",
+  "title": "ProjectRole",
+  "description": "A project-scoped responsibility with explicit permissions and a mandatory expiry. It does not change public status.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "project_id", "person_id", "role", "permissions", "term_start", "expires_at", "selection_basis", "created_at"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "project_id": { "type": "string", "format": "uuid" },
+    "person_id": { "type": "string", "format": "uuid" },
+    "role": { "type": "string", "minLength": 2, "maxLength": 80 },
+    "permissions": {
+      "type": "array",
+      "maxItems": 30,
+      "items": { "type": "string", "minLength": 2, "maxLength": 80 }
+    },
+    "term_start": { "type": "string", "format": "date" },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Project roles always expire; no permanent assignment."
+    },
+    "selection_basis": {
+      "type": "string",
+      "enum": ["appointment", "election", "volunteer", "contract"]
+    },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

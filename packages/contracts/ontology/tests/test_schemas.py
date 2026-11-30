@@ -44,6 +44,16 @@ class SchemaTests(unittest.TestCase):
             "mandate.v1.schema.json",
             "service.v1.schema.json",
             "evidence-item.v1.schema.json",
+            "option.v1.schema.json",
+            "decision-record.v1.schema.json",
+            "project-role.v1.schema.json",
+            "milestone.v1.schema.json",
+            "observation.v1.schema.json",
+            "indicator.v1.schema.json",
+            "appeal.v1.schema.json",
+            "resource-batch.v1.schema.json",
+            "production-step.v1.schema.json",
+            "budget-line.v1.schema.json",
         ):
             with self.subTest(schema=name):
                 Draft202012Validator.check_schema(load(name))
@@ -68,6 +78,16 @@ class SchemaTests(unittest.TestCase):
                 "mandate.v1.schema.json",
                 "service.v1.schema.json",
                 "evidence-item.v1.schema.json",
+                "option.v1.schema.json",
+                "decision-record.v1.schema.json",
+                "project-role.v1.schema.json",
+                "milestone.v1.schema.json",
+                "observation.v1.schema.json",
+                "indicator.v1.schema.json",
+                "appeal.v1.schema.json",
+                "resource-batch.v1.schema.json",
+                "production-step.v1.schema.json",
+                "budget-line.v1.schema.json",
             )
         ]
         self.assertEqual(len(ids), len(set(ids)))
@@ -434,6 +454,188 @@ class SchemaTests(unittest.TestCase):
             validator(schema).validate(corrected)
         corrected["correction_history"] = [{"at": NOW, "note": "Count revised from 148 to 150."}]
         validator(schema).validate(corrected)
+
+    def test_option_never_authorizes(self) -> None:
+        schema = load("option.v1.schema.json")
+        base = {
+            "id": "14141414-1414-4414-8414-141414141414",
+            "problem_id": PROBLEM,
+            "title": "Shared storage",
+            "description": "Lease a shared cold store for winter produce.",
+            "status": "proposed",
+            "creates_authorization": False,
+            "created_at": NOW,
+        }
+        validator(schema).validate(base)
+        bad = dict(base)
+        bad["creates_authorization"] = True
+        with self.assertRaises(Exception):
+            validator(schema).validate(bad)
+
+    def test_decision_requires_date_when_decided(self) -> None:
+        schema = load("decision-record.v1.schema.json")
+        base = {
+            "id": "15151515-1515-4515-8515-151515151515",
+            "subject_id": PROBLEM,
+            "decision_maker": "Local council",
+            "authority_source": "Law 1/2026",
+            "reasons": "Evidence showed a seasonal access gap.",
+            "status": "decided",
+            "creates_authority": False,
+            "created_at": NOW,
+        }
+        with self.assertRaises(Exception):
+            validator(schema).validate(base)
+        base["decided_at"] = NOW
+        validator(schema).validate(base)
+
+    def test_project_role_requires_expiry(self) -> None:
+        schema = load("project-role.v1.schema.json")
+        base = {
+            "id": "16161616-1616-4616-8616-161616161616",
+            "project_id": PROJECT,
+            "person_id": PERSON,
+            "role": "coordinator",
+            "permissions": ["plan", "report"],
+            "term_start": "2026-12-01",
+            "expires_at": "2027-12-01T00:00:00Z",
+            "selection_basis": "volunteer",
+            "created_at": NOW,
+        }
+        validator(schema).validate(base)
+        base.pop("expires_at")
+        with self.assertRaises(Exception):
+            validator(schema).validate(base)
+
+    def test_milestone_verified_requires_timestamp(self) -> None:
+        schema = load("milestone.v1.schema.json")
+        base = {
+            "id": "17171717-1717-4717-8717-171717171717",
+            "project_id": PROJECT,
+            "title": "Site survey",
+            "owner_id": PERSON,
+            "due_date": "2026-12-15",
+            "status": "completed",
+            "verification": "self_reported",
+            "created_at": NOW,
+        }
+        validator(schema).validate(base)
+        base["verification"] = "verified"
+        with self.assertRaises(Exception):
+            validator(schema).validate(base)
+        base["verified_at"] = NOW
+        validator(schema).validate(base)
+
+    def test_observation_personal_data_requires_consent(self) -> None:
+        schema = load("observation.v1.schema.json")
+        base = {
+            "id": "18181818-1818-4818-8818-181818181818",
+            "subject_type": "aggregate",
+            "value": 150,
+            "unit": "persons",
+            "observed_at": NOW,
+            "source": "Commune register",
+            "purpose": "Aggregate service planning",
+            "personal_data": False,
+            "created_at": NOW,
+        }
+        validator(schema).validate(base)
+        base["personal_data"] = True
+        with self.assertRaises(Exception):
+            validator(schema).validate(base)
+        base["consent_grant_id"] = "eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee"
+        validator(schema).validate(base)
+
+    def test_indicator_rejects_individual_sanction(self) -> None:
+        schema = load("indicator.v1.schema.json")
+        base = {
+            "id": "19191919-1919-4919-8919-191919191919",
+            "name": "Food coverage",
+            "definition": "Share of monthly food demand met locally.",
+            "metric_id": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+            "scope": "Community, monthly",
+            "cadence": "monthly",
+            "uncertainty": {"method": "range", "value": 0.05},
+            "permitted_interpretation": "Community planning only.",
+            "sanction_use": False,
+            "created_at": NOW,
+        }
+        validator(schema).validate(base)
+        base["sanction_use"] = True
+        with self.assertRaises(Exception):
+            validator(schema).validate(base)
+
+    def test_appeal_decided_and_independence_exception(self) -> None:
+        schema = load("appeal.v1.schema.json")
+        base = {
+            "id": "20202020-2020-4020-8020-202020202020",
+            "subject_id": PROBLEM,
+            "grounds": "The evidence used was outdated.",
+            "status": "decided",
+            "reviewer_role": "independent reviewer",
+            "reviewer_independent": True,
+            "created_at": NOW,
+        }
+        with self.assertRaises(Exception):
+            validator(schema).validate(base)
+        base["outcome"] = "overturned"
+        base["decided_at"] = NOW
+        validator(schema).validate(base)
+        base["reviewer_independent"] = False
+        with self.assertRaises(Exception):
+            validator(schema).validate(base)
+        base["independence_exception"] = "No independent reviewer was available."
+        validator(schema).validate(base)
+
+    def test_resource_batch_quantity_positive(self) -> None:
+        schema = load("resource-batch.v1.schema.json")
+        base = {
+            "id": "21212121-2121-4121-8121-212121212121",
+            "resource_type": "wheat",
+            "quantity": 1200,
+            "unit": "kg",
+            "visibility": "restricted",
+            "created_at": NOW,
+        }
+        validator(schema).validate(base)
+        base["quantity"] = 0
+        with self.assertRaises(Exception):
+            validator(schema).validate(base)
+
+    def test_production_step_requires_inputs_and_outputs(self) -> None:
+        schema = load("production-step.v1.schema.json")
+        base = {
+            "id": "23232323-2323-4323-8323-232323232323",
+            "inputs": [{"resource_batch_id": "21212121-2121-4121-8121-212121212121", "quantity": 100, "unit": "kg"}],
+            "outputs": [{"resource_batch_id": "24242424-2424-4424-8424-242424242424", "quantity": 80, "unit": "kg"}],
+            "started_at": NOW,
+            "uncertainty": {"method": "none"},
+            "created_at": NOW,
+        }
+        validator(schema).validate(base)
+        base["inputs"] = []
+        with self.assertRaises(Exception):
+            validator(schema).validate(base)
+
+    def test_budget_line_cannot_be_redirected(self) -> None:
+        schema = load("budget-line.v1.schema.json")
+        base = {
+            "id": "25252525-2525-4525-8525-252525252525",
+            "owner_organisation_id": ORG,
+            "programme": "Winter storage",
+            "amount": 50000,
+            "currency": "RON",
+            "period_start": "2027-01-01",
+            "period_end": "2027-03-31",
+            "execution_state": "planned",
+            "authorized_by_decision_id": "15151515-1515-4515-8515-151515151515",
+            "redirectable_by_platform": False,
+            "created_at": NOW,
+        }
+        validator(schema).validate(base)
+        base["redirectable_by_platform"] = True
+        with self.assertRaises(Exception):
+            validator(schema).validate(base)
 
 if __name__ == "__main__":
     unittest.main()
