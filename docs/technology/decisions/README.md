@@ -5,6 +5,7 @@ This index contains one record per cross-cutting platform layer. Records disting
 ## Records
 
 - [Canonical blueprint designation and section-level governance](ADR-015-blueprint-reconciliation/README.md)
+- [Repository layout](ADR-016-repository-layout/README.md)
 - [First workflow implementation stack](ADR-013-first-workflow/README.md)
 - [National operating-picture service boundaries](ADR-014-national-services/README.md)
 
