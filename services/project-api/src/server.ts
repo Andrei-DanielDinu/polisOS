@@ -1,6 +1,7 @@
 import Fastify from "fastify";
 import cors from "@fastify/cors";
 import { Prisma, PrismaClient, ProjectStatus, ProjectRoleName } from "../../../node_modules/.prisma/polisos-project-client/index.js";
+import { PROJECT_TRANSITIONS, canTransition } from "@polisos/process-definitions";
 import { randomUUID } from "node:crypto";
 import { requireActor, requireRole, requestError } from "./auth.js";
 import { startOutboxDispatcher } from "./outbox.js";
@@ -209,7 +210,10 @@ app.post<{
   requireRole(actor, "project-owner");
   const current = await prisma.project.findUnique({ where: { id: request.params.id } });
   if (!current) throw requestError(404, "Project not found.");
-  if (current.status !== ProjectStatus.PROPOSED) throw requestError(409, "Only proposed projects can be authorized.");
+  if (
+    current.status !== ProjectStatus.PROPOSED ||
+    !canTransition(PROJECT_TRANSITIONS, current.status, ProjectStatus.ACTIVE)
+  ) throw requestError(409, "Only proposed projects can be authorized.");
   const project = await prisma.$transaction(async (tx) => {
     const updated = await tx.project.update({
       where: { id: current.id },

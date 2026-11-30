@@ -84,6 +84,10 @@ jobs:
           cache: npm
       - name: Install workspace
         run: npm ci --no-audit --no-fund
+      - name: Test definitions package
+        run: npm run test --workspace=@polisos/process-definitions
+      - name: Typecheck definitions package
+        run: npm run typecheck --workspace=@polisos/process-definitions
       - name: Test
         run: npm run test --workspace=@polisos/process-api
       - name: Typecheck

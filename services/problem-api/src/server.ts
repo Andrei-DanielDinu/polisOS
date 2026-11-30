@@ -4,6 +4,7 @@ import { Prisma, PrismaClient, ProblemStatus, Visibility } from "../../../node_m
 import { randomUUID } from "node:crypto";
 import { optionalActor, requireActor, requireRole, requestError } from "./auth.js";
 import { startOutboxDispatcher } from "./outbox.js";
+import { PROBLEM_TRANSITIONS } from "@polisos/process-definitions";
 
 const prisma = new PrismaClient();
 const app = Fastify({
@@ -49,16 +50,10 @@ const appealSelect = {
   decidedAt: true
 } satisfies Prisma.AppealSelect;
 
-const transitions: Record<ProblemStatus, ProblemStatus[]> = {
-  SUBMITTED: ["TRIAGE", "NEEDS_EVIDENCE", "CLOSED"],
-  TRIAGE: ["NEEDS_EVIDENCE", "UNDER_REVIEW", "CLOSED"],
-  NEEDS_EVIDENCE: ["UNDER_REVIEW", "CLOSED"],
-  UNDER_REVIEW: ["NEEDS_EVIDENCE", "DISCUSSION", "OPTIONS", "CLOSED"],
-  DISCUSSION: ["UNDER_REVIEW", "OPTIONS", "CLOSED"],
-  OPTIONS: ["PROJECT_PROPOSED", "DISCUSSION", "CLOSED"],
-  PROJECT_PROPOSED: ["CLOSED"],
-  CLOSED: []
-};
+const transitions = PROBLEM_TRANSITIONS as unknown as Record<
+  ProblemStatus,
+  readonly ProblemStatus[]
+>;
 const optionStates = new Set<ProblemStatus>([
   ProblemStatus.UNDER_REVIEW,
   ProblemStatus.DISCUSSION,
