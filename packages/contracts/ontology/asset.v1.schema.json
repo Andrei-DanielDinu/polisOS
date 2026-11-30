@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polisos:ontology:asset:v1",
+  "title": "Asset",
+  "description": "A physical, financial or intellectual resource held by an organisation. Ownership is organisation-level; personal asset dossiers are out of scope.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "kind", "status", "visibility", "created_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["land", "building", "equipment", "infrastructure", "vehicle", "financial", "intellectual", "other"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "idle", "retired", "lost"]
+    },
+    "visibility": {
+      "type": "string",
+      "enum": ["public", "restricted", "private"],
+      "description": "Private assets are not exposed in public registries."
+    },
+    "owner_organisation_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Optional for unregistered or disputed assets; ownership does not confer public authority."
+    },
+    "location_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "acquired_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

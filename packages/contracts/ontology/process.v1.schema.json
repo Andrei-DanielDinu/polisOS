@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polisos:ontology:process:v1",
+  "title": "Process",
+  "description": "A versioned procedure with ordered steps. When an appeal is available, at least one step must be an appeal step.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "owner_organisation_id", "version", "status", "steps", "appeal_available", "created_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 200
+    },
+    "owner_organisation_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "active", "retired"]
+    },
+    "legal_basis": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "appeal_available": {
+      "type": "boolean"
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "order", "kind", "responsible_role"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 160
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": ["submission", "review", "approval", "appeal", "notification", "other"]
+          },
+          "responsible_role": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "sla_days": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3650
+          }
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"appeal_available": {"const": true}},
+        "required": ["appeal_available"]
+      },
+      "then": {
+        "properties": {
+          "steps": {
+            "contains": {
+              "type": "object",
+              "properties": {"kind": {"const": "appeal"}},
+              "required": ["kind"]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

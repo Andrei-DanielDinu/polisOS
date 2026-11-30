@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polisos:ontology:location:v1",
+  "title": "Location",
+  "description": "A geographic reference for services, assets and aggregates. Not a device-tracking or person-movement record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "kind", "precision", "country_code", "created_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["country", "county", "commune", "facility", "address", "area", "coordinate"]
+    },
+    "precision": {
+      "type": "string",
+      "enum": ["coarse", "commune", "street", "exact"]
+    },
+    "country_code": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "parent_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Optional containing location."
+    },
+    "address_text": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "Human-readable address; do not store a person's home address without a purpose and legal basis."
+    },
+    "centroid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["lat", "lon"],
+      "properties": {
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lon": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"kind": {"const": "coordinate"}},
+        "required": ["kind"]
+      },
+      "then": {"required": ["centroid"]}
+    }
+  ]
+}

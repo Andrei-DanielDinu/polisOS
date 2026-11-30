@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polisos:ontology:metric:v1",
+  "title": "Metric",
+  "description": "An indicator definition with explicit uncertainty and permitted interpretation. It cannot authorize an individual sanction.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name",
+    "definition",
+    "owner_organisation_id",
+    "unit",
+    "cadence",
+    "value_type",
+    "subject_level",
+    "uncertainty",
+    "permitted_interpretation",
+    "sanction_use",
+    "created_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 200
+    },
+    "definition": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 2000
+    },
+    "owner_organisation_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "cadence": {
+      "type": "string",
+      "enum": ["daily", "monthly", "quarterly", "annual", "irregular"]
+    },
+    "value_type": {
+      "type": "string",
+      "enum": ["count", "ratio", "currency", "index", "duration"]
+    },
+    "subject_level": {
+      "type": "string",
+      "enum": ["aggregate", "facility", "individual"]
+    },
+    "legal_basis": {
+      "type": "string",
+      "maxLength": 500,
+      "description": "Required for individual-level metrics."
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method"],
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": ["confidence_interval", "standard_error", "range", "qualitative", "none"]
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "permitted_interpretation": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 1000
+    },
+    "sanction_use": {
+      "const": false,
+      "description": "Metrics may not drive automated individual sanctions."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"subject_level": {"const": "individual"}},
+        "required": ["subject_level"]
+      },
+      "then": {"required": ["legal_basis"]}
+    }
+  ]
+}

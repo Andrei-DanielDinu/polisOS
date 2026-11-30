@@ -6,7 +6,7 @@ This README defines the vocabulary shared by domain services. It is a coordinati
 
 ## Core entities
 
-The six core entities have machine-readable v1 schemas in [`packages/contracts/ontology/`](../../packages/contracts/ontology/README.md): Person, Organisation, Institution, Problem, Project and DomainEvent. The remaining entities below are Markdown definitions until schemas exist.
+The core entities now have machine-readable v1 schemas in [`packages/contracts/ontology/`](../../packages/contracts/ontology/README.md): Person, Organisation, Institution, Problem, Project, DomainEvent and Policy, plus Asset, Location, Process and Metric from §38. The remaining entities below are Markdown definitions until schemas exist.
 
 | Entity | Owner | Required meaning | Privacy and authority invariant |
 |---|---|---|---|

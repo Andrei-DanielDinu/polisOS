@@ -2,7 +2,7 @@
 
 **Phase:** 0 — Ontology (partial)
 **Owner:** D01/D02/D16/project workflow, per `docs/ontology/README.md`
-**Status:** Six core schemas; the remaining entities are not yet machine-readable.
+**Status:** Eleven v1 schemas: seven of the 22 ontology entities plus four §38 phase-0 entities.
 **Validation:** `python -m unittest discover -s tests -v`
 
 These schemas turn the Markdown definitions in [`docs/ontology/README.md`](../../../docs/ontology/README.md) into checkable contracts. They do not create a central database; each domain still owns its records.
@@ -17,6 +17,11 @@ These schemas turn the Markdown definitions in [`docs/ontology/README.md`](../..
 | `problem.v1.schema.json` | Problem | Scoped adverse condition with optional evidence; no blame score |
 | `project.v1.schema.json` | Project | Time-bounded objective, charter, owner, expiring roles, milestones |
 | `domain-event.v1.schema.json` | DomainEvent | Versioned fact envelope; minimal payload |
+| `asset.v1.schema.json` | Asset | Organisation-held resource; no personal asset dossier |
+| `location.v1.schema.json` | Location | Geographic reference; coordinate requires a centroid; not device tracking |
+| `policy.v1.schema.json` | Policy | Proposal distinct from law; `instrument: law` requires a legal basis |
+| `process.v1.schema.json` | Process | Ordered steps; `appeal_available: true` requires an appeal step |
+| `metric.v1.schema.json` | Metric | Uncertainty and permitted interpretation required; individual sanction use forbidden |
 
 ## Rules
 
@@ -29,7 +34,9 @@ These schemas turn the Markdown definitions in [`docs/ontology/README.md`](../..
 
 ## Not yet covered
 
-The ontology README defines 22 core entities. These six cover the Phase 0 starting set named in `DEVELOPMENT_SEQUENCE.md`. Still to model: Account, ConsentGrant, Mandate (separate record), Service, EvidenceItem, Option, DecisionRecord, ProjectRole (embedded for now), Milestone (embedded), Observation, Indicator, Appeal, ResourceBatch, ProductionStep, BudgetLine, Policy.
+The ontology README defines 22 core entities. This package covers seven of them (Person, Organisation, Institution, Problem, Project, DomainEvent, Policy) plus Asset, Location, Process and Metric from blueprint §38.
+
+Still to model: Account, ConsentGrant, Mandate (separate record), Service, EvidenceItem, Option, DecisionRecord, ProjectRole (embedded for now), Milestone (embedded), Observation, Indicator, Appeal, ResourceBatch, ProductionStep, BudgetLine.
 
 ## Validate
 
