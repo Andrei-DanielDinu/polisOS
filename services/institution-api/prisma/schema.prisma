@@ -1,5 +1,6 @@
 generator client {
   provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
@@ -25,5 +26,24 @@ model Institution {
   createdAt         DateTime  @default(now())
   updatedAt         DateTime  @updatedAt
 
+  ingestions Ingestion[]
+
   @@map("institutions")
+}
+
+/// Append-only audit record for each successful ingestion.
+model Ingestion {
+  id            String   @id @db.Uuid
+  institutionId String   @db.Uuid
+  at            DateTime @default(now())
+  actor         String
+  source        String
+  sourceUri     String?
+  method        String
+  outcome       String
+
+  institution Institution @relation(fields: [institutionId], references: [id], onDelete: Restrict)
+
+  @@index([institutionId])
+  @@map("institution_ingestions")
 }
