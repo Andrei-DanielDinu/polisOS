@@ -13,6 +13,8 @@
 
 **Working setting: Alba (provisional). Ialomița remains the comparator and stress case.**
 
+Commune-level candidates are shortlisted in [B-02c](B02C_COMMUNE_SHORTLIST.md); no commune is selected yet. Those figures are commune/village census data, not a community measurement.
+
 | Criterion | Alba | Ialomița | Assessment |
 |---|---|---|---|
 | Land cost | Lower than peri-urban; not yet quantified | Lowest of the three candidates | Ialomița wins on price; must be tested in B-03 |
