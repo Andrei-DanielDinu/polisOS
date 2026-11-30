@@ -16,6 +16,7 @@ This folder is the Obsidian vault content and the Git-versioned system specifica
 - [Source ledger](programme/SOURCE_LEDGER.md)
 - [B-01 feasibility frame and parameter map](programme/B01_FEASIBILITY_FRAME.md)
 - [B-02 working setting and population profile](programme/B02_SETTING_AND_POPULATION.md)
+- [B-03 land, food and water baseline](programme/B03_LAND_FOOD_WATER.md)
 - [System blueprint](system/README.md)
 - [National operating picture and service map](system/operating-picture/README.md)
 - [National capacity and business feasibility](business-planning/README.md)
