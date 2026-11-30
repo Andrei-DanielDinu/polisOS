@@ -74,4 +74,4 @@ Unresolved sections may be read for context but cannot be cited to justify scope
 
 **Status: Accepted 2026-11-30 (D-022).** Adopted sections govern implementation; unresolved sections remain non-governing.
 
-**Update 2026-11-30:** §36 and §37 have since acquired artefacts (`AGENTS.md`, `DEFINITION_OF_DONE.md`, CI workflow); D-023 adopted them on 2026-11-30. §43 has an invariants register; D-024 adopted it on 2026-11-30. §35 has ADR-016 accepting the current layout with named deviations; D-025 adopted it on 2026-11-30. The table above records the original §§31–43 adjudication.
+**Update 2026-11-30:** §36 and §37 have since acquired artefacts (`AGENTS.md`, `DEFINITION_OF_DONE.md`, CI workflow); D-023 adopted them. §43 has an invariants register; D-024 adopted it. §35 has ADR-016 accepting the current layout with named deviations; D-025 adopted it. §38 and §40 have reconciled sequence and loop documents; D-026 proposes their adoption. The table above records the original §§31–43 adjudication.

@@ -6,7 +6,7 @@ This folder is the Obsidian vault content and the Git-versioned system specifica
 
 - [Project status brief for agents](status/PROJECT_STATUS_BRIEF.md)
 - [Working rules for agents](../AGENTS.md) · [Definition of done](../DEFINITION_OF_DONE.md)
-- [Coordination plan and atomic backlog](programme/COORDINATION_PLAN.md)
+- [Coordination plan and atomic backlog](programme/COORDINATION_PLAN.md) · [Development sequence](programme/DEVELOPMENT_SEQUENCE.md) · [Development loop](programme/DEVELOPMENT_LOOP.md)
 - [Task A charter](programme/TASK_A_CHARTER.md)
 - [Assumptions register](programme/ASSUMPTIONS_REGISTER.md)
 - [Decisions register](programme/DECISIONS_REGISTER.md)
