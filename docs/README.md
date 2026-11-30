@@ -13,6 +13,7 @@ This folder is the Obsidian vault content and the Git-versioned system specifica
 - [Requirements and traceability](programme/REQUIREMENTS_TRACEABILITY.md)
 - [MVP audit](programme/MVP_AUDIT.md)
 - [Canonical blueprint v0.7 (v0.1 archived)](blueprint/README.md)
+- [Source ledger](programme/SOURCE_LEDGER.md)
 - [System blueprint](system/README.md)
 - [National operating picture and service map](system/operating-picture/README.md)
 - [National capacity and business feasibility](business-planning/README.md)
