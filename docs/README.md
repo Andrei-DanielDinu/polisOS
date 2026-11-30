@@ -18,6 +18,7 @@ This folder is the Obsidian vault content and the Git-versioned system specifica
 - [B-02 working setting and population profile](programme/B02_SETTING_AND_POPULATION.md)
 - [B-03 land, food and water baseline](programme/B03_LAND_FOOD_WATER.md)
 - [B-04 energy and housing baseline](programme/B04_ENERGY_HOUSING.md)
+- [B-05 labour, services and economics schema](programme/B05_LABOUR_SERVICES_ECONOMICS.md)
 - [System blueprint](system/README.md)
 - [National operating picture and service map](system/operating-picture/README.md)
 - [National capacity and business feasibility](business-planning/README.md)
