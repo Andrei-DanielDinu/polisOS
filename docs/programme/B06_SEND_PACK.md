@@ -18,7 +18,7 @@
 
 ## 2. Blocked before local requests
 
-**U-01 — commune selection.** DR-01, DR-03, DR-06, DR-07, DR-09 need a named commune and primărie. Alba is the working county; the commune is not selected. Do **not** send local requests to a guessed primărie, and do **not** use the synthetic `Comuna-model Alba-00` from `PLACEHOLDER_SETTING.md` — it is a software fixture, not a place.
+**U-01 — commune selection.** DR-01, DR-03, DR-06, DR-07, DR-09 need a named commune and primărie. Alba is the working county; the commune is not selected. See [B-02c](B02C_COMMUNE_SHORTLIST.md) for sourced candidates. Do **not** send local requests to a guessed primărie, and do **not** use the synthetic `Comuna-model Alba-00` from `PLACEHOLDER_SETTING.md` — it is a software fixture, not a place.
 
 County-level and basin-level requests (INS, ABA, DEER, APIA, OCPI, Romsilva, AJOFM, DSP, ISJ) can be prepared now; they still need the owner’s signature and verified contacts.
 

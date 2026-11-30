@@ -20,7 +20,7 @@ This folder is the Obsidian vault content and the Git-versioned system specifica
 - [Synthetic placeholder setting](programme/PLACEHOLDER_SETTING.md)
 - [Source ledger](programme/SOURCE_LEDGER.md)
 - [B-01 feasibility frame and parameter map](programme/B01_FEASIBILITY_FRAME.md)
-- [B-02 working setting and population profile](programme/B02_SETTING_AND_POPULATION.md)
+- [B-02 working setting and population profile](programme/B02_SETTING_AND_POPULATION.md) · [B-02c commune shortlist](programme/B02C_COMMUNE_SHORTLIST.md)
 - [B-03 land, food and water baseline](programme/B03_LAND_FOOD_WATER.md)
 - [B-04 energy and housing baseline](programme/B04_ENERGY_HOUSING.md)
 - [B-05 labour, services and economics schema](programme/B05_LABOUR_SERVICES_ECONOMICS.md)
