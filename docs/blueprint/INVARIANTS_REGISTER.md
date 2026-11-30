@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Adopted as governing requirement — enforcement incomplete** |
+| Status | **Adopted — D-024 accepted 2026-11-30; enforcement incomplete** |
 | Owner | Project owner (political invariants), architecture/security reviewers (technical invariants) |
 | Date | 2026-11-30 |
 | Authority | Blueprint §43; D-024; `AGENTS.md`; `DEFINITION_OF_DONE.md` |
