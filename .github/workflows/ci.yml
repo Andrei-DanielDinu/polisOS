@@ -63,7 +63,7 @@ jobs:
           node-version: "22"
           cache: npm
       - name: Install workspace
-        run: npm ci --ignore-scripts --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Generate Prisma client
         run: npm run db:generate --workspace=@polisos/institution-api
       - name: Apply migrations
