@@ -10,6 +10,7 @@ This folder is the Obsidian vault content and the Git-versioned system specifica
 - [Assumptions register](programme/ASSUMPTIONS_REGISTER.md)
 - [Decisions register](programme/DECISIONS_REGISTER.md)
 - [Risk and unresolved-questions register](programme/RISK_AND_QUESTIONS_REGISTER.md)
+- [Requirements and traceability](programme/REQUIREMENTS_TRACEABILITY.md)
 - [System blueprint](system/README.md)
 - [National operating picture and service map](system/operating-picture/README.md)
 - [National capacity and business feasibility](business-planning/README.md)
