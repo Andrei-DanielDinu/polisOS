@@ -22,6 +22,7 @@ This folder is the Obsidian vault content and the Git-versioned system specifica
 - [B-06 local data request pack](programme/B06_DATA_REQUEST_PACK.md)
 - [C-01 comparative economic architectures](programme/C01_COMPARATIVE_ECONOMIC_ARCHITECTURES.md)
 - [D-01 simulation specification](programme/D01_SIMULATION_SPECIFICATION.md)
+- [D-02 baseline model report](programme/D02_BASELINE_MODEL.md)
 - [System blueprint](system/README.md)
 - [National operating picture and service map](system/operating-picture/README.md)
 - [National capacity and business feasibility](business-planning/README.md)
