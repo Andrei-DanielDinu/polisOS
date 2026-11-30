@@ -50,7 +50,7 @@ Each chapter is a portable Markdown README. Internal links use standard relative
 | Service languages | Polyglot; domain owners choose within shared contracts |
 | Runtime | Containers first; Kubernetes only when operating needs justify it |
 | Software | Prefer FOSS; hosting, staffing, support, backups, and incident response still cost money |
-| Stack state | React/Vite, Fastify/Prisma, PostgreSQL, Keycloak, and Kafka selected for the first workflow; no prior code was found in this repository |
+| Stack state | React/Vite, Fastify/Prisma, PostgreSQL, Keycloak, and Kafka selected for the first workflow; an earlier React/Fastify scaffold exists and is treated as prior evidence, not debt (see CLAUDE-1 §74) |
 
 ## System feedback loop
 
