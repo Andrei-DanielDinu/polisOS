@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polisos:ontology:observation:v1",
+  "title": "Observation",
+  "description": "A measurement or contribution with source and collection purpose. Personal observations require an explicit consent grant.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "subject_type", "value", "unit", "observed_at", "source", "purpose", "personal_data", "created_at"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "subject_type": { "type": "string", "enum": ["person", "place", "process", "aggregate"] },
+    "subject_id": { "type": "string", "format": "uuid" },
+    "metric_id": { "type": "string", "format": "uuid" },
+    "value": { "type": "number" },
+    "unit": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "observed_at": { "type": "string", "format": "date-time" },
+    "source": { "type": "string", "minLength": 3, "maxLength": 300 },
+    "purpose": { "type": "string", "minLength": 3, "maxLength": 300 },
+    "personal_data": { "type": "boolean" },
+    "consent_grant_id": { "type": "string", "format": "uuid" },
+    "created_at": { "type": "string", "format": "date-time" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "personal_data": { "const": true } },
+        "required": ["personal_data"]
+      },
+      "then": { "required": ["consent_grant_id"] }
+    }
+  ]
+}

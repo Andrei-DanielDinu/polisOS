@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polisos:ontology:indicator:v1",
+  "title": "Indicator",
+  "description": "A scoped metric definition with cadence, uncertainty and permitted interpretation. It cannot drive an automated individual sanction.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "definition", "metric_id", "scope", "cadence", "uncertainty", "permitted_interpretation", "sanction_use", "created_at"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "name": { "type": "string", "minLength": 3, "maxLength": 200 },
+    "definition": { "type": "string", "minLength": 10, "maxLength": 2000 },
+    "metric_id": { "type": "string", "format": "uuid" },
+    "scope": { "type": "string", "minLength": 3, "maxLength": 500 },
+    "cadence": { "type": "string", "enum": ["daily", "monthly", "quarterly", "annual", "irregular"] },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method"],
+      "properties": {
+        "method": { "type": "string", "enum": ["confidence_interval", "standard_error", "range", "qualitative", "none"] },
+        "value": { "type": "number", "minimum": 0 }
+      }
+    },
+    "permitted_interpretation": { "type": "string", "minLength": 5, "maxLength": 1000 },
+    "sanction_use": {
+      "const": false,
+      "description": "Indicators may not decide an individual's eligibility or sanction."
+    },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

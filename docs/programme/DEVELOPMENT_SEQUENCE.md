@@ -18,7 +18,7 @@ This document reconciles the two: it places the MVP under §74, states where the
 
 | Phase | State | Evidence | Next step |
 |---|---|---|---|
-| 0 — Ontology | **Partial** | `docs/ontology/README.md` defines 22 entities; sixteen v1 JSON Schemas exist in `packages/contracts/ontology/` | Model the remaining 10 ontology entities: Option, DecisionRecord, ProjectRole, Milestone, Observation, Indicator, Appeal, ResourceBatch, ProductionStep, BudgetLine |
+| 0 — Ontology | **Complete (schemas)** | All 22 ontology entities plus Asset, Location, Process and Metric have v1 JSON Schemas in `packages/contracts/ontology/` | Runtime enforcement in services; additional operating-picture entities only when needed |
 | 1 — Institution registry | **Not started** | No institution service or dataset | Registry of institutions, mandates, budgets, relationships |
 | 2 — Process registry | **Partial** | `problem-api` and `project-api` implement one problem/project workflow | Generalise to a registry of permits, approvals, obligations and appeals |
 | 3 — Public transparency | **Not started** | No budget/procurement/KPI/audit dashboards | Transparency views backed by audit events |

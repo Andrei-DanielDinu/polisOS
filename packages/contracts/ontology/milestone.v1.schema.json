@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polisos:ontology:milestone:v1",
+  "title": "Milestone",
+  "description": "A project deliverable with an owner, due date and verification status. Self-reports stay labelled until verified.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "project_id", "title", "owner_id", "due_date", "status", "verification", "created_at"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "project_id": { "type": "string", "format": "uuid" },
+    "title": { "type": "string", "minLength": 3, "maxLength": 200 },
+    "owner_id": { "type": "string", "format": "uuid" },
+    "due_date": { "type": "string", "format": "date" },
+    "status": { "type": "string", "enum": ["pending", "in_progress", "completed", "missed", "cancelled"] },
+    "verification": {
+      "type": "string",
+      "enum": ["self_reported", "verified", "rejected"],
+      "description": "Self-reported completion is not verified completion."
+    },
+    "verified_at": { "type": "string", "format": "date-time" },
+    "evidence_ids": {
+      "type": "array",
+      "maxItems": 100,
+      "items": { "type": "string", "format": "uuid" }
+    },
+    "created_at": { "type": "string", "format": "date-time" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "verification": { "const": "verified" } },
+        "required": ["verification"]
+      },
+      "then": { "required": ["verified_at"] }
+    }
+  ]
+}

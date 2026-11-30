@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polisos:ontology:production-step-v1",
+  "title": "ProductionStep",
+  "description": "A transformation with resource inputs and outputs, facility scope, time and uncertainty. No worker identifiers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "inputs", "outputs", "started_at", "uncertainty", "created_at"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "process_id": { "type": "string", "format": "uuid" },
+    "facility_location_id": { "type": "string", "format": "uuid" },
+    "inputs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["resource_batch_id", "quantity", "unit"],
+        "properties": {
+          "resource_batch_id": { "type": "string", "format": "uuid" },
+          "quantity": { "type": "number", "exclusiveMinimum": 0 },
+          "unit": { "type": "string", "minLength": 1, "maxLength": 40 }
+        }
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["resource_batch_id", "quantity", "unit"],
+        "properties": {
+          "resource_batch_id": { "type": "string", "format": "uuid" },
+          "quantity": { "type": "number", "exclusiveMinimum": 0 },
+          "unit": { "type": "string", "minLength": 1, "maxLength": 40 }
+        }
+      }
+    },
+    "started_at": { "type": "string", "format": "date-time" },
+    "ended_at": { "type": "string", "format": "date-time" },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method"],
+      "properties": {
+        "method": { "type": "string", "enum": ["confidence_interval", "standard_error", "range", "qualitative", "none"] },
+        "value": { "type": "number", "minimum": 0 }
+      }
+    },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:polisos:ontology:resource-batch:v1",
+  "title": "ResourceBatch",
+  "description": "A material or resource batch with quantity, origin and custody. Worker personal data is out of scope.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "resource_type", "quantity", "unit", "visibility", "created_at"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid" },
+    "resource_type": { "type": "string", "minLength": 2, "maxLength": 120 },
+    "quantity": { "type": "number", "exclusiveMinimum": 0 },
+    "unit": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "origin_location_id": { "type": "string", "format": "uuid" },
+    "custodian_organisation_id": { "type": "string", "format": "uuid" },
+    "visibility": {
+      "type": "string",
+      "enum": ["public", "restricted", "private"],
+      "description": "Commercial confidentiality and safety may require restricted visibility."
+    },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}
