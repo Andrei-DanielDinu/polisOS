@@ -60,7 +60,7 @@ This register implements ADR-015 follow-up 2. It records what each blueprint sec
 | 32 | Domain Communication | **Adopted** | `docs/architecture/README.md` boundary rules plus versioned contracts; no direct cross-service database writes. Gap: command/query separation not formalised. |
 | 33 | Event Model | **Adopted** | `packages/contracts/src/*.schema.json` and the problem-api outbox dispatcher implement versioned facts (ADR-005). Gap: only problem/project events; no schema registry. |
 | 34 | Data Architecture | **Adopted** | `docs/ontology/README.md` defines 22 entities with owner, meaning and privacy invariant. Gap: 8 blueprint entities absent; code conformity unaudited. |
-| 35 | Repository Structure | **Unresolved** | Repo layout diverges from the prescribed `specs/`, `agents/`, root `tests/` and `CLAUDE.md`; no decision accepts the deviation. |
+| 35 | Repository Structure | **Adopted** | ADR-016 accepts the current layout with named deviations and a path mapping; §35's intent governs, its literal tree does not. Gap: no `LICENSE`; service tests absent. |
 | 36 | Agent Development Rules | **Adopted** | `AGENTS.md` encodes the 21 rules and the review workflow. Gap: enforcement is review plus a file guard, not per-rule tests. |
 | 37 | Definition of Done | **Adopted** | `DEFINITION_OF_DONE.md` checklist and `.github/workflows/ci.yml` simulation + governance jobs. Gap: service tests and contract checks remain manual. |
 | 38 | Development Sequence | **Unresolved** | Sequence not followed: the MVP predates the ontology, and D-02–D-04 are non-blueprint research. Needs reconciliation with §74. |
@@ -101,7 +101,7 @@ This register implements ADR-015 follow-up 2. It records what each blueprint sec
 | 73 | Compute & Infrastructure Governance (NEW in v0.6) | **Unresolved** | No matching artefact; not evaluated against the codebase. |
 | 74 | Reconciling Prior Implementation Work | **Adopted** | `docs/programme/MVP_AUDIT.md` applies audit-and-extract to the existing MVP. |
 
-**Counts:** 77 entries (0, 0.1, 0.2, 1–74) — **13 adopted**, **64 unresolved**. §§31–43 adjudicated 2026-11-30; §36–§37 adopted via D-023; §43 adopted via D-024. §38.1 is treated as a subsection of §38; the unnumbered closing sections are excluded.
+**Counts:** 77 entries (0, 0.1, 0.2, 1–74) — **14 adopted**, **63 unresolved**. §§31–43 adjudicated 2026-11-30; §35 adopted via ADR-016/D-025; §36–§37 via D-023; §43 via D-024. §38.1 is treated as a subsection of §38; the unnumbered closing sections are excluded.
 
 ## 3. v0.1 sections
 
