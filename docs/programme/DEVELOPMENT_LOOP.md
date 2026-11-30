@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Draft — for owner acceptance (D-026)** |
+| Status | **Accepted — D-026, 2026-11-30** |
 | Owner | DeepSeek V4 Pro (synthesis) |
 | Date | 2026-11-30 |
 | Authority | Blueprint §40, §36, §37, §39; `AGENTS.md`; `DEFINITION_OF_DONE.md` |

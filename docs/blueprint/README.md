@@ -36,6 +36,6 @@ The copied files hash-match the originals at import time. The repository copies 
 - [x] §35 layout: [ADR-016](../technology/decisions/ADR-016-repository-layout/README.md) — current tree canonical with named deviations; D-025 accepted 2026-11-30.
 - [x] §36–§37 artefacts: `AGENTS.md`, `DEFINITION_OF_DONE.md`, CI floor — D-023 accepted 2026-11-30.
 - [x] §43 [invariants register](INVARIANTS_REGISTER.md) — 15 mapped; 0 enforced, 12 partial, 3 not implemented; D-024 accepted 2026-11-30.
-- [x] §38 [development sequence](../programme/DEVELOPMENT_SEQUENCE.md) and §40 [development loop](../programme/DEVELOPMENT_LOOP.md) — D-026 pending.
+- [x] §38 [development sequence](../programme/DEVELOPMENT_SEQUENCE.md) and §40 [development loop](../programme/DEVELOPMENT_LOOP.md) — D-026 accepted 2026-11-30.
 - [ ] MVP audit cross-references per section where an artefact exists.
 - [x] All §§31–43 adopted. Remaining unresolved sections (11–19, 44–73) are outside the software/governance block.

@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Draft — for owner acceptance (D-026)** |
+| Status | **Accepted — D-026, 2026-11-30** |
 | Owner | DeepSeek V4 Pro (synthesis), Claude Sonnet 4.6 (review) |
 | Date | 2026-11-30 |
 | Authority | Blueprint §38, §38.1, §74; ADR-015; D-021; D-022; D-025 |
