@@ -42,6 +42,16 @@ PERSISTENCE=prisma DATABASE_URL="postgresql://..." INGEST_TOKEN="..." npm run de
 
 **What is verified:** the adapter is unit-tested against a fake client, and CI starts PostgreSQL, applies the migration and runs `tests/prisma-live.test.ts` against the real database. **What is not:** this machine has no running PostgreSQL/Docker, so the live test executes only in CI, not locally.
 
+## Synthetic placeholder (development only)
+
+`Comuna-model Alba-00` is a fictional setting used to unblock UI, registry and process work. Fixtures live in `fixtures/placeholder-institutions.json`; every name contains `SINTETIC` and every record is `verified: false`.
+
+```bash
+ALLOW_SYNTHETIC_SEED=1 SEED_PLACEHOLDER=1 npm run dev --workspace=@polisos/institution-api
+```
+
+The seed refuses to run without `ALLOW_SYNTHETIC_SEED=1`, refuses `NODE_ENV=production`, and refuses any non-memory persistence. It is not evidence, not a B-06 recipient, and must not be cited as a real place. See `docs/programme/PLACEHOLDER_SETTING.md`.
+
 ## Contract alignment
 
 `tests/registry.test.ts` validates a sample institution against `institution.v1.schema.json` with Ajv (2020-12 dialect). The sample is test-only; it is not served in production.
