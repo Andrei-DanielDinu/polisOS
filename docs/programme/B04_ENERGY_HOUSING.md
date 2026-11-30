@@ -37,7 +37,7 @@ This is a **national** price, not a local tariff. It is a cost-envelope input, n
 | Unoccupied dwellings | 26,913 | 16,635 |
 | Unoccupied share (derived) | 17.9% | 14.7% |
 
-Source: `cens_11dwob_r3`, 2011. **Thirteen years old**; use only as a structural hint, not a current count.
+Source: `cens_11dwob_r3`, 2011. **Fifteen years old**; use only as a structural hint, not a current count.
 
 Reading: both counties carry a significant unoccupied stock, which raises a real option — reuse existing buildings instead of new construction — but the data cannot tell us whether those dwellings are habitable, legally available, or seasonal/second homes. Condition and ownership are the binding unknowns.
 
