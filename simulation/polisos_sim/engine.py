@@ -1,22 +1,103 @@
-"""Monthly baseline loop: production, consumption, trade and accounting."""
+"""Monthly loop with selectable coordination mechanisms.
+
+Modes:
+  baseline    fixed prices, capacity-driven production (D-02 reference)
+  market      capacity-driven production, prices respond to scarcity
+  negotiated  production targets equal demand, labour shared proportionally
+  indicative  demand targets, labour allocated by essential priority
+  binding     demand quotas, priority allocation, output capped at quota
+  adaptive    per-sector: binding for sectors below the coverage threshold,
+              market pricing elsewhere
+"""
 from __future__ import annotations
 
 from typing import Any
 
 from .model import Community
 
+MODES = ("baseline", "market", "negotiated", "indicative", "binding", "adaptive")
+PRIORITY = ("food", "water", "energy")
+ADAPTIVE_THRESHOLD = 0.95
+PRICE_STEP = 0.10
 
-def _produce(community: Community, available_hours: float) -> dict[str, float]:
-    requests = {e.id: max(0.0, e.capacity * e.labour_per_unit) for e in community.enterprises}
+
+def _sector_enterprises(community: Community, sector: str):
+    return [e for e in community.enterprises if e.sector == sector]
+
+
+def _sector_capacity(community: Community, sector: str) -> float:
+    return sum(e.capacity for e in _sector_enterprises(community, sector))
+
+
+def _targets(community: Community, demand: dict[str, float], mode: str) -> dict[str, float]:
+    if mode in ("baseline", "market"):
+        return {s: _sector_capacity(community, s) for s in PRIORITY}
+    return {s: demand.get(s, 0.0) for s in PRIORITY}
+
+
+def _binding_sectors(community: Community, mode: str) -> set[str]:
+    if mode == "binding":
+        return set(PRIORITY)
+    if mode == "adaptive":
+        return {s for s in PRIORITY if community.last_coverage.get(s, 1.0) < ADAPTIVE_THRESHOLD}
+    return set()
+
+
+def _allocate_hours(
+    community: Community,
+    targets: dict[str, float],
+    available: float,
+    mode: str,
+) -> dict[str, float]:
+    """Return enterprise id -> allocated hours."""
+    requests: dict[str, float] = {}
+    for sector in PRIORITY:
+        enterprises = _sector_enterprises(community, sector)
+        sector_capacity = sum(e.capacity for e in enterprises) or 1.0
+        for e in enterprises:
+            share = e.capacity / sector_capacity
+            enterprise_target = min(targets[sector] * share, e.capacity)
+            requests[e.id] = enterprise_target * e.labour_per_unit
+
+    hours: dict[str, float] = {e.id: 0.0 for e in community.enterprises}
+
+    if mode in ("indicative", "binding", "adaptive"):
+        ordered = list(PRIORITY)
+        if mode == "adaptive":
+            binding = _binding_sectors(community, mode)
+            ordered = [s for s in PRIORITY if s in binding] + [s for s in PRIORITY if s not in binding]
+        remaining = available
+        for sector in ordered:
+            for e in _sector_enterprises(community, sector):
+                take = min(requests[e.id], remaining)
+                hours[e.id] = take
+                remaining -= take
+        return hours
+
     total_request = sum(requests.values())
-    scale = 1.0 if total_request <= 0 else min(1.0, available_hours / total_request)
+    scale = 1.0 if total_request <= 0 else min(1.0, available / total_request)
+    for e in community.enterprises:
+        hours[e.id] = requests[e.id] * scale
+    return hours
 
-    produced = {"food": 0.0, "water": 0.0, "energy": 0.0}
+
+def _produce(
+    community: Community,
+    targets: dict[str, float],
+    available: float,
+    mode: str,
+) -> dict[str, float]:
+    hours = _allocate_hours(community, targets, available, mode)
+    binding = _binding_sectors(community, mode)
+    produced = {s: 0.0 for s in PRIORITY}
+
     for enterprise in community.enterprises:
-        requested = requests[enterprise.id]
-        hours = requested * scale
-        enterprise.hours_worked = hours
-        enterprise.produced = min(enterprise.capacity, hours / enterprise.labour_per_unit)
+        allocated = hours[enterprise.id]
+        enterprise.hours_worked = allocated
+        output = min(enterprise.capacity, allocated / enterprise.labour_per_unit)
+        if mode == "negotiated" or enterprise.sector in binding:
+            output = min(output, targets[enterprise.sector])
+        enterprise.produced = max(0.0, output)
         produced[enterprise.sector] = produced.get(enterprise.sector, 0.0) + enterprise.produced
     return produced
 
@@ -30,16 +111,44 @@ def _apply_household_delta(community: Community, delta: float) -> None:
         household.cash += share
 
 
-def step(community: Community, employment_rate: float, hours_per_month: float) -> dict[str, Any]:
+def _update_prices(
+    community: Community,
+    demand: dict[str, float],
+    consumed: dict[str, float],
+    mode: str,
+) -> None:
+    if mode not in ("market", "adaptive"):
+        return
+    for sector in PRIORITY:
+        need = demand.get(sector, 0.0)
+        if need <= 0:
+            continue
+        scarcity = max(0.0, (need - consumed.get(sector, 0.0)) / need)
+        price = community.prices[sector] * (1.0 + PRICE_STEP * scarcity)
+        low = community.base_prices[sector] * 0.5
+        high = community.base_prices[sector] * 2.0
+        community.prices[sector] = min(high, max(low, price))
+
+
+def step(
+    community: Community,
+    employment_rate: float,
+    hours_per_month: float,
+    mode: str = "baseline",
+) -> dict[str, Any]:
+    if mode not in MODES:
+        raise ValueError(f"unknown mode: {mode}")
+
     demand = community.demand()
     available = community.available_hours(employment_rate, hours_per_month)
-    produced = _produce(community, available)
+    targets = _targets(community, demand, mode)
+    produced = _produce(community, targets, available, mode)
 
     consumed: dict[str, float] = {}
     imported: dict[str, float] = {}
     exported: dict[str, float] = {}
 
-    for sector in ("food", "water", "energy"):
+    for sector in PRIORITY:
         stock = community.stocks.get(sector, 0.0)
         supply = stock + produced.get(sector, 0.0)
         need = demand.get(sector, 0.0)
@@ -47,7 +156,6 @@ def step(community: Community, employment_rate: float, hours_per_month: float) -
         consumed[sector] = take
         deficit = max(0.0, need - take)
         imported[sector] = deficit
-        # Surplus stays in store; no export in the baseline.
         exported[sector] = 0.0
         community.stocks[sector] = supply + deficit - take - exported[sector]
 
@@ -67,15 +175,14 @@ def step(community: Community, employment_rate: float, hours_per_month: float) -
 
     _apply_household_delta(community, -payment + wages)
 
-    coverage = {
-        s: (consumed[s] / demand[s]) if demand[s] else 1.0 for s in demand
-    }
-    self_sufficiency = {
-        s: (produced.get(s, 0.0) / demand[s]) if demand[s] else 1.0 for s in demand
-    }
+    coverage = {s: (consumed[s] / demand[s]) if demand[s] else 1.0 for s in demand}
+    self_sufficiency = {s: (produced.get(s, 0.0) / demand[s]) if demand[s] else 1.0 for s in demand}
+    community.last_coverage = coverage
+    _update_prices(community, demand, consumed, mode)
 
     row = {
         "month": community.month,
+        "mode": mode,
         "population": community.population,
         "available_hours": available,
         "hours_worked": sum(e.hours_worked for e in community.enterprises),
@@ -85,6 +192,7 @@ def step(community: Community, employment_rate: float, hours_per_month: float) -
         "imported": imported,
         "coverage": coverage,
         "self_sufficiency": self_sufficiency,
+        "prices": dict(community.prices),
         "household_payment": payment,
         "wages": wages,
         "import_cost": import_cost,
@@ -97,8 +205,11 @@ def step(community: Community, employment_rate: float, hours_per_month: float) -
     return row
 
 
-def run(community: Community, months: int, employment_rate: float, hours_per_month: float) -> list[dict[str, Any]]:
-    rows = []
-    for _ in range(months):
-        rows.append(step(community, employment_rate, hours_per_month))
-    return rows
+def run(
+    community: Community,
+    months: int,
+    employment_rate: float,
+    hours_per_month: float,
+    mode: str = "baseline",
+) -> list[dict[str, Any]]:
+    return [step(community, employment_rate, hours_per_month, mode) for _ in range(months)]

@@ -5,7 +5,7 @@ import argparse
 import json
 from pathlib import Path
 
-from .engine import run
+from .engine import MODES, run
 from .scenario import load_scenario
 
 
@@ -17,6 +17,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Run the PolisOS baseline simulation")
     parser.add_argument("--scenario", default=None, help="path to a scenario JSON file")
     parser.add_argument("--months", type=int, default=None, help="override scenario months")
+    parser.add_argument("--mode", choices=MODES, default="baseline", help="coordination mechanism")
     parser.add_argument("--json", action="store_true", help="print full JSON output")
     args = parser.parse_args(argv)
 
@@ -27,6 +28,7 @@ def main(argv: list[str] | None = None) -> int:
         months,
         employment_rate=float(config["population"]["employment_rate"]),
         hours_per_month=float(config["population"]["hours_per_month"]),
+        mode=args.mode,
     )
 
     if args.json:
@@ -34,7 +36,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     print(f"scenario: {config.get('name', Path(args.scenario or 'baseline').stem)}")
-    print(f"population: {community.population} | households: {len(community.households)} | months: {months}")
+    print(f"population: {community.population} | households: {len(community.households)} | months: {months} | mode: {args.mode}")
     print("month  coverage(food/water/energy)  self-suff(food/water/energy)  pool  household cash")
     for row in rows:
         cov = "/".join(f"{row['coverage'][s]:.2f}" for s in ("food", "water", "energy"))

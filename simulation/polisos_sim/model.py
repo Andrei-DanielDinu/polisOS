@@ -71,8 +71,14 @@ class Community:
     kcal_per_kg: float
     demand_config: dict[str, float]
     ledger: Ledger
+    base_prices: dict[str, float] = field(default_factory=dict)
+    last_coverage: dict[str, float] = field(default_factory=dict)
     month: int = 0
     history: list[dict[str, Any]] = field(default_factory=list)
+
+    def __post_init__(self) -> None:
+        if not self.base_prices:
+            self.base_prices = dict(self.prices)
 
     # ---- derived quantities -------------------------------------------------
 
