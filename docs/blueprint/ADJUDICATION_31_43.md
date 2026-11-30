@@ -74,4 +74,4 @@ Unresolved sections may be read for context but cannot be cited to justify scope
 
 **Status: Accepted 2026-11-30 (D-022).** Adopted sections govern implementation; unresolved sections remain non-governing.
 
-**Update 2026-11-30:** §36 and §37 have since acquired artefacts (`AGENTS.md`, `DEFINITION_OF_DONE.md`, CI workflow); D-023 proposes their adoption. The table above records the original §§31–43 adjudication.
+**Update 2026-11-30:** §36 and §37 have since acquired artefacts (`AGENTS.md`, `DEFINITION_OF_DONE.md`, CI workflow); D-023 adopted them on 2026-11-30. The table above records the original §§31–43 adjudication.
