@@ -40,6 +40,7 @@ Rules: an assumption is not a requirement. A "Fact" must be verifiable in the re
 | A-026 | Digital access and accessibility needs can be met without excluding non-digital participants from essential services. | Hypothesis | Accessibility baseline in roadmap Stage 1 | Exclusion; legal accessibility failure | Claude Sonnet 4.6 | Before Stage 1 release |
 | A-027 | A community-scale simulation can be validated against historical and synthetic scenarios without claiming counterfactual proof. | Design assumption | Directive §7.2/§7.5 | Over-claiming model authority | Claude Opus 4.6 | Task D |
 | A-028 | The programme can proceed with one human owner and agent capacity, without hired staff, through Task B. | Hypothesis | Current operating reality | Delivery risk; key-person dependency | Project owner | At Task C gate |
+| A-029 | The 150-person community mirrors the working county's age structure unless a deliberate recruitment or migration policy is adopted. | Design assumption (baseline for modelling) | B-02; Eurostat 2024 age structure | Age mix, dependency and service demand change materially | DeepSeek V4 Pro | B-02 acceptance |
 
 ## Open review items
 
