@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Draft — §§31–43 adjudicated; D-022 pending** |
+| Status | **Accepted — §§31–43 adjudicated 2026-11-30** |
 | Owner | DeepSeek V4 Pro |
 | Date | 2026-11-30 |
 | Authority | ADR-015 (`docs/technology/decisions/ADR-015-blueprint-reconciliation/`) |

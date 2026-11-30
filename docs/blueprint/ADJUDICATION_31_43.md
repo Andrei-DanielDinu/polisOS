@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Draft — for owner acceptance (D-022)** |
+| Status | **Accepted — 2026-11-30** |
 | Owner | DeepSeek V4 Pro (adjudication), Claude Opus 4.6 (review) |
 | Date | 2026-11-30 |
 | Scope | Software architecture, events, data, repository, agents, development discipline |
@@ -72,4 +72,4 @@ Unresolved sections may be read for context but cannot be cited to justify scope
 - No claim that the ontology is complete or that code conforms to it.
 - No claim that the two services are correctly bounded; only that the boundary rule is the one being followed.
 
-**Status: Draft.** Awaiting owner acceptance of D-022; the register changes take effect on acceptance.
+**Status: Accepted 2026-11-30 (D-022).** Adopted sections govern implementation; unresolved sections remain non-governing.
