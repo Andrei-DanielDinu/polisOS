@@ -1,7 +1,7 @@
 import Fastify from "fastify";
 import cors from "@fastify/cors";
 import { Prisma, PrismaClient, ProjectStatus, ProjectRoleName } from "../../../node_modules/.prisma/polisos-project-client/index.js";
-import { PROJECT_TRANSITIONS, canTransition } from "@polisos/process-definitions";
+import { PROJECT_TRANSITIONS, canTransition, isTerminal } from "@polisos/process-definitions";
 import { randomUUID } from "node:crypto";
 import { requireActor, requireRole, requestError } from "./auth.js";
 import { startOutboxDispatcher } from "./outbox.js";
@@ -163,7 +163,7 @@ app.post<{
 app.post<{ Params: { id: string } }>("/api/projects/:id/join", async (request, reply) => {
   const actor = await requireActor(request.headers.authorization);
   const project = await prisma.project.findUnique({ where: { id: request.params.id }, select: { id: true, status: true } });
-  if (!project || project.status === ProjectStatus.COMPLETED || project.status === ProjectStatus.STOPPED) {
+  if (!project || isTerminal(PROJECT_TRANSITIONS, project.status)) {
     throw requestError(404, "Project not found or no longer accepting participants.");
   }
   const role = await prisma.projectRole.upsert({
