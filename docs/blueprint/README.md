@@ -31,7 +31,8 @@ The copied files hash-match the originals at import time. The repository copies 
 
 ## Status (ADR-015 follow-ups)
 
-- [x] `SECTION_REGISTER.md` — populated: 77 entries (0–74), **10 adopted, 67 unresolved**.
+- [x] `SECTION_REGISTER.md` — populated: 77 entries (0–74), **12 adopted, 65 unresolved**.
 - [x] [Adjudication §§31–43](ADJUDICATION_31_43.md) — **7 adopted, 6 unresolved**; D-022 accepted 2026-11-30.
+- [x] §36–§37 artefacts: `AGENTS.md`, `DEFINITION_OF_DONE.md`, CI floor — D-023 accepted 2026-11-30.
 - [ ] MVP audit cross-references per section where an artefact exists.
-- [ ] Adopt the remaining unresolved sections (35–38, 40, 43) as their artefacts land.
+- [ ] Adopt the remaining unresolved sections (35, 38, 40, 43) as their artefacts land.

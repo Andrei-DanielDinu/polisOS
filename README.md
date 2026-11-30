@@ -118,4 +118,6 @@ The target repository had only its starter README when audited. No React, Fastif
 
 When changing a domain boundary, data use, authority, or technology decision, update the owning README and shared contracts. Mark proposals as open until the responsible domain owner and affected stakeholders have reviewed them. Record evidence and unresolved trade-offs instead of silently converting an aspiration into a requirement.
 
+All agents and contributors follow [AGENTS.md](AGENTS.md) and the [definition of done](DEFINITION_OF_DONE.md).
+
 Use the [roadmap and acceptance criteria](docs/roadmap/README.md) to guide the next implementation stages and production readiness work.

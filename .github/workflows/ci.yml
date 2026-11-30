@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  simulation:
+    name: Simulation tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: simulation
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+  governance:
+    name: Governance files
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Required files exist and are non-empty
+        run: |
+          set -e
+          for f in \
+            AGENTS.md \
+            DEFINITION_OF_DONE.md \
+            docs/status/PROJECT_STATUS_BRIEF.md \
+            docs/blueprint/SECTION_REGISTER.md \
+            docs/blueprint/ADJUDICATION_31_43.md; do
+            test -s "$f" || { echo "missing or empty: $f"; exit 1; }
+          done
+      - name: No conflict markers
+        run: |
+          if git grep -nE '^(<<<<<<<|=======|>>>>>>>)' -- . ':!node_modules'; then
+            echo "conflict markers found"
+            exit 1
+          fi
