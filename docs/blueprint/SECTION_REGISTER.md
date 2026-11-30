@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Draft — populated, not fully adjudicated** |
+| Status | **Accepted — §§31–43 adjudicated 2026-11-30** |
 | Owner | DeepSeek V4 Pro |
 | Date | 2026-11-30 |
 | Authority | ADR-015 (`docs/technology/decisions/ADR-015-blueprint-reconciliation/`) |
@@ -56,19 +56,19 @@ This register implements ADR-015 follow-up 2. It records what each blueprint sec
 | 28 | Policy Evaluation | **Unresolved** | No matching artefact; not evaluated against the codebase. |
 | 29 | Scientific Epistemology | **Unresolved** | No matching artefact; not evaluated against the codebase. |
 | 30 | Continuous Improvement | **Unresolved** | No matching artefact; not evaluated against the codebase. |
-| 31 | Software Architecture Principle | **Unresolved** | `docs/system/` describes architecture; not audited against this section. |
-| 32 | Domain Communication | **Unresolved** | No matching artefact; not evaluated against the codebase. |
-| 33 | Event Model | **Unresolved** | Outbox pattern and contracts exist; event model not audited. |
-| 34 | Data Architecture | **Unresolved** | Prisma schemas exist; data architecture not audited. |
-| 35 | Repository Structure | **Adopted** | Repository layout exists: `apps/web`, `services/*`, `packages/contracts`, `docs/`, `infra/`, `compose.yaml`. |
-| 36 | Agent Development Rules | **Unresolved** | No `AGENTS.md`; agent rules live in external skills. |
-| 37 | Definition of Done | **Unresolved** | No definition-of-done file or CI gate. |
-| 38 | Development Sequence | **Unresolved** | D-019 records a branch strategy, not the development sequence. |
-| 39 | Atomic Decomposition Rule | **Adopted** | `docs/programme/COORDINATION_PLAN.md` atomic backlog; D-019 package branches. |
-| 40 | The System Development Algorithm | **Unresolved** | No matching artefact; not evaluated against the codebase. |
-| 41 | Technology Selection Rule | **Unresolved** | Stack chosen (TypeScript, Postgres, Kafka, Keycloak); selection rule not recorded. |
-| 42 | Microservice Rule | **Adopted** | Two Fastify/Prisma services plus shared contracts implement the service split; conformance not audited. |
-| 43 | Non‑Negotiable Invariants | **Unresolved** | Contracts exist; invariants not audited. |
+| 31 | Software Architecture Principle | **Adopted** | `docs/architecture/README.md` mandates independently deployable domain services; two services exist. Gap: 2 of 20 domains built; §54 reconciliation pending. |
+| 32 | Domain Communication | **Adopted** | `docs/architecture/README.md` boundary rules plus versioned contracts; no direct cross-service database writes. Gap: command/query separation not formalised. |
+| 33 | Event Model | **Adopted** | `packages/contracts/src/*.schema.json` and the problem-api outbox dispatcher implement versioned facts (ADR-005). Gap: only problem/project events; no schema registry. |
+| 34 | Data Architecture | **Adopted** | `docs/ontology/README.md` defines 22 entities with owner, meaning and privacy invariant. Gap: 8 blueprint entities absent; code conformity unaudited. |
+| 35 | Repository Structure | **Unresolved** | Repo layout diverges from the prescribed `specs/`, `agents/`, root `tests/` and `CLAUDE.md`; no decision accepts the deviation. |
+| 36 | Agent Development Rules | **Unresolved** | No `AGENTS.md` or repo `CLAUDE.md`; agent rules live in external skills and the status brief. |
+| 37 | Definition of Done | **Unresolved** | No definition-of-done file or CI gate; simulation has tests, services do not. |
+| 38 | Development Sequence | **Unresolved** | Sequence not followed: the MVP predates the ontology, and D-02–D-04 are non-blueprint research. Needs reconciliation with §74. |
+| 39 | Atomic Decomposition Rule | **Adopted** | `COORDINATION_PLAN.md` atomic backlog and D-019 package branches enforce decomposition with acceptance criteria. |
+| 40 | The System Development Algorithm | **Unresolved** | No artefact implements the loop; the coordination plan is adjacent but not adopted as the algorithm. |
+| 41 | Technology Selection Rule | **Adopted** | ADR-001…ADR-014 record requirement, options and tradeoffs for runtime, events, data, contracts, security and build. |
+| 42 | Microservice Rule | **Adopted** | `docs/architecture/README.md`, two Fastify/Prisma services and shared contracts implement the rule; split rationale is implicit, not recorded. |
+| 43 | Non‑Negotiable Invariants | **Unresolved** | No invariant register or enforcement link; requirements traceability carries NFRs but not these 15 invariants. |
 | 44 | Project North Star | **Unresolved** | No matching artefact; not evaluated against the codebase. |
 | 45 | First Engineering Deliverable | **Unresolved** | No matching artefact; not evaluated against the codebase. |
 | 46 | Guiding Principle | **Unresolved** | No matching artefact; not evaluated against the codebase. |
@@ -101,7 +101,7 @@ This register implements ADR-015 follow-up 2. It records what each blueprint sec
 | 73 | Compute & Infrastructure Governance (NEW in v0.6) | **Unresolved** | No matching artefact; not evaluated against the codebase. |
 | 74 | Reconciling Prior Implementation Work | **Adopted** | `docs/programme/MVP_AUDIT.md` applies audit-and-extract to the existing MVP. |
 
-**Counts:** 77 entries (0, 0.1, 0.2, 1–74) — **6 adopted**, **71 unresolved**. §38.1 is treated as a subsection of §38; the unnumbered closing sections are excluded.
+**Counts:** 77 entries (0, 0.1, 0.2, 1–74) — **10 adopted**, **67 unresolved**. §§31–43 adjudicated 2026-11-30 (7 adopted, 6 unresolved). §38.1 is treated as a subsection of §38; the unnumbered closing sections are excluded.
 
 ## 3. v0.1 sections
 
@@ -151,15 +151,16 @@ All 32 v0.1 sections are **Superseded** by ADR-015. The archived copy is histori
 
 ## 5. Priority for resolution
 
-1. §§31–43 (software architecture, data, events, invariants) — they gate implementation work.
+1. §§35–38, 40, 43 (remaining software gaps) — each needs an artefact, not a review.
 2. §§11–19 (economy, labour, energy, environment, wellbeing) — they gate Task B/C calibration.
 3. §§48–74 (mechanisms, institutions, transition) — they gate any pilot design.
 4. Front matter (0–10) — already cited; adjudicate after the operational sections.
 
 ## 6. Open follow-ups
 
-- MVP audit cross-references per adopted section (§74 already has the audit; §35/§42 need per-section links).
-- Adjudicate §§31–43 in one review cycle rather than section by section.
+- MVP audit cross-references per adopted section (§74 has the audit; §31/§42 need per-section links).
+- §§31–43 adjudicated 2026-11-30 (7 adopted, 6 unresolved); D-022 awaits owner acceptance.
+- Next artefacts: `AGENTS.md`, definition of done, repository-layout decision, invariant register.
 - Re-run this register after B-06 calibration, when evidence may change several buckets.
 
-**Status: Draft.** The register is populated; most sections remain unresolved by design. Task A follow-up 2 is complete; full adjudication is not.
+**Status: Draft.** §§31–43 are adjudicated; D-022 is pending. Task A follow-up 2 is complete; full adjudication is not.
