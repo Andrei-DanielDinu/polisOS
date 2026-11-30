@@ -9,7 +9,8 @@
     "services/project-api",
     "services/institution-api",
     "services/process-api",
-    "packages/contracts"
+    "packages/contracts",
+    "packages/process-definitions"
   ],
   "scripts": {
     "dev:web": "npm run dev --workspace=@polisos/web",
@@ -19,9 +20,10 @@
     "dev:processes": "npm run dev --workspace=@polisos/process-api",
     "test:institutions": "npm run test --workspace=@polisos/institution-api",
     "test:processes": "npm run test --workspace=@polisos/process-api",
+    "test:process-definitions": "npm run test --workspace=@polisos/process-definitions",
     "build:web": "npm run build --workspace=@polisos/web",
     "db:generate": "npm run db:generate --workspace=@polisos/problem-api && npm run db:generate --workspace=@polisos/project-api",
-    "typecheck": "npm run typecheck --workspace=@polisos/web && npm run typecheck --workspace=@polisos/problem-api && npm run typecheck --workspace=@polisos/project-api && npm run typecheck --workspace=@polisos/institution-api && npm run typecheck --workspace=@polisos/process-api"
+    "typecheck": "npm run typecheck --workspace=@polisos/web && npm run typecheck --workspace=@polisos/problem-api && npm run typecheck --workspace=@polisos/project-api && npm run typecheck --workspace=@polisos/institution-api && npm run typecheck --workspace=@polisos/process-api && npm run typecheck --workspace=@polisos/process-definitions"
   },
   "overrides": {
     "@prisma/config": {
