@@ -21,6 +21,7 @@ This folder is the Obsidian vault content and the Git-versioned system specifica
 - [B-05 labour, services and economics schema](programme/B05_LABOUR_SERVICES_ECONOMICS.md)
 - [B-06 local data request pack](programme/B06_DATA_REQUEST_PACK.md)
 - [C-01 comparative economic architectures](programme/C01_COMPARATIVE_ECONOMIC_ARCHITECTURES.md)
+- [D-01 simulation specification](programme/D01_SIMULATION_SPECIFICATION.md)
 - [System blueprint](system/README.md)
 - [National operating picture and service map](system/operating-picture/README.md)
 - [National capacity and business feasibility](business-planning/README.md)
