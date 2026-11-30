@@ -22,7 +22,7 @@ This folder is the Obsidian vault content and the Git-versioned system specifica
 - [B-03 land, food and water baseline](programme/B03_LAND_FOOD_WATER.md)
 - [B-04 energy and housing baseline](programme/B04_ENERGY_HOUSING.md)
 - [B-05 labour, services and economics schema](programme/B05_LABOUR_SERVICES_ECONOMICS.md)
-- [B-06 local data request pack](programme/B06_DATA_REQUEST_PACK.md)
+- [B-06 local data request pack](programme/B06_DATA_REQUEST_PACK.md) · [send pack](programme/B06_SEND_PACK.md) · [one-page summary](programme/B06_ONEPAGE_RO.md) · [data-protection note](programme/B06_DATA_PROTECTION_NOTE_RO.md)
 - [C-01 comparative economic architectures](programme/C01_COMPARATIVE_ECONOMIC_ARCHITECTURES.md)
 - [D-01 simulation specification](programme/D01_SIMULATION_SPECIFICATION.md)
 - [D-02 baseline model report](programme/D02_BASELINE_MODEL.md)
