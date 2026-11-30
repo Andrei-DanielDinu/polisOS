@@ -59,7 +59,7 @@ This register implements ADR-015 follow-up 2. It records what each blueprint sec
 | 31 | Software Architecture Principle | **Adopted** | `docs/architecture/README.md` mandates independently deployable domain services; two services exist. Gap: 2 of 20 domains built; §54 reconciliation pending. |
 | 32 | Domain Communication | **Adopted** | `docs/architecture/README.md` boundary rules plus versioned contracts; no direct cross-service database writes. Gap: command/query separation not formalised. |
 | 33 | Event Model | **Adopted** | `packages/contracts/src/*.schema.json` and the problem-api outbox dispatcher implement versioned facts (ADR-005). Gap: only problem/project events; no schema registry. |
-| 34 | Data Architecture | **Adopted** | `docs/ontology/README.md` defines 22 entities; eleven v1 JSON Schemas live in `packages/contracts/ontology/`. Gap: 15 remaining entities and code conformity unaudited. |
+| 34 | Data Architecture | **Adopted** | `docs/ontology/README.md` defines 22 entities; sixteen v1 JSON Schemas live in `packages/contracts/ontology/`. Gap: 10 remaining entities and code conformity unaudited. |
 | 35 | Repository Structure | **Adopted** | ADR-016 accepts the current layout with named deviations and a path mapping; §35's intent governs, its literal tree does not. Gap: no `LICENSE`; service tests absent. |
 | 36 | Agent Development Rules | **Adopted** | `AGENTS.md` encodes the 21 rules and the review workflow. Gap: enforcement is review plus a file guard, not per-rule tests. |
 | 37 | Definition of Done | **Adopted** | `DEFINITION_OF_DONE.md` checklist and `.github/workflows/ci.yml` simulation + governance jobs. Gap: service tests and contract checks remain manual. |
