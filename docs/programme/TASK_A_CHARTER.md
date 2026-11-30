@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Draft — ready for owner acceptance** |
+| Status | **Accepted — 2026-11-30** |
 | Owner | PolisOS project owner |
 | Date | 2026-11-30 |
 | Governing references | ADR-015 (blueprint reconciliation), `docs/status/PROJECT_STATUS_BRIEF.md`, `docs/programme/COORDINATION_PLAN.md` |
@@ -89,4 +89,4 @@ No quantitative threshold is set in this charter; thresholds belong to the artef
 
 ## 9. Review
 
-This charter stays **Draft** until the project owner explicitly accepts it. A1–A7 and ADR-015 follow-ups 1–2 now exist; acceptance closes Task A and permits the D-019 merge to `main`. Agents may propose changes but cannot mark it Validated.
+Accepted by the project owner on 2026-11-30. Task A closes; the branch merges to `main` per D-019. Agents may propose changes but cannot reopen or alter the accepted scope without a new decision.

@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | **Draft — for owner decision** |
+| Status | **Accepted — owner decision 2026-11-30** |
 | Owner | Claude Opus 4.6 (review), DeepSeek V4 Pro (synthesis) |
 | Date | 2026-11-30 |
 | Evidence | D-01 spec, D-02 baseline, D-03 modes, D-04 seasonality/shocks, 20 passing tests |
@@ -76,6 +76,6 @@ Rationale:
 |---|---|---|
 | Simulation owner | Claude Sonnet 4.6 | Implemented D-02–D-04 |
 | Reviewer | DeepSeek V4 Pro | Synthesis reviewed |
-| Decision owner | Andrei-Daniel Dinu | **Pending** |
+| Decision owner | Andrei-Daniel Dinu | **Accepted 2026-11-30** |
 
-**D-05 status: Draft.** The recommendation is to continue research and calibration, not to pilot.
+**D-05 status: Accepted 2026-11-30.** The recommendation is to continue research and calibration, not to pilot.
