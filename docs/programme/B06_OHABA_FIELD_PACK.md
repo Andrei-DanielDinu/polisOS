@@ -102,10 +102,10 @@ Move to Râmeț or Ponor if any of these is true:
 
 ## 8. Next
 
-1. Owner calls the primăria to confirm the request and the correct procedure.
-2. Owner signs and sends the email; records date/reference.
+1. Owner calls the primăria using [`B06_OHABA_CALL_SCRIPT.md`](B06_OHABA_CALL_SCRIPT.md); records the reference.
+2. Owner signs and sends the email.
 3. OCPI request filed separately.
-4. Field visit within 2–3 weeks of reply.
+4. Field visit within 2–3 weeks of reply, using [`B06_FIELD_SHEET.md`](B06_FIELD_SHEET.md).
 5. Update B-02c with findings; only then select Ohaba or move to the next candidate.
 
 **Status: field pack prepared. Nothing sent. Ohaba is candidate 1, not the chosen commune.**
