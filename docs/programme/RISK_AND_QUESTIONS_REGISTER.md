@@ -28,10 +28,10 @@
 
 | ID | Question | Blocks | Options | Owner | Target | Status |
 |---|---|---|---|---|---|---|
-| U-01 | Which geographic and environmental setting defines the 150-person reference community? | B-01 and all Task B parameters | Romanian rural/peri-urban; compare two if material | DeepSeek V4 Pro | Before B-01 | Open |
+| U-01 | Which geographic and environmental setting defines the 150-person reference community? | B-01 and all Task B parameters | Resolved: rural; Alba vs Ialomița compared in B-01 (D-020) | DeepSeek V4 Pro | 2026-11-30 | **Decided (D-020)** |
 | U-02 | How are economic mechanisms weighted in Task C (wellbeing, resilience, cost, feasibility)? | Task C design | Pre-registered criteria; deliberative weighting | Claude Opus 4.6 | Before C | Open |
 | U-03 | What legal entity and authority basis could host a pilot? | Any real-world pilot | NGO; municipal partnership; research programme | Project owner + legal review | Before pilot | Open |
-| U-04 | Is the blueprint copied into `docs/blueprint/` or vendored at a stable path? | ADR-015 follow-up 1; contributor access | Copy v0.7 + archive v0.1; submodule; external pin | Hermes | Before Task B numbers | Open |
+| U-04 | Is the blueprint copied into `docs/blueprint/` or vendored at a stable path? | ADR-015 follow-up 1; contributor access | Resolved: v0.7 imported, v0.1 archived (commit 4c24aaf) | Hermes | 2026-11-30 | **Decided / done** |
 | U-05 | Does programme work live on `main` or a long-lived branch? | Branch strategy; review flow | Resolved: trunk-based, `main` integration, package branches (D-019) | Project owner | 2026-11-30 | **Decided (D-019)** |
 | U-06 | What Prisma migration policy applies before production? | Service changes; deploy | Reviewed migrations; expand/contract; schema review gate | Claude Sonnet 4.6 | Before first deploy | Open |
 | U-07 | What evidence threshold counts as a "validated" simulation? | Task D acceptance | Out-of-sample backtest; sensitivity suite; independent review | Claude Opus 4.6 | Before D | Open |
@@ -40,5 +40,5 @@
 ## 3. Review cadence
 
 - Risks reviewed at every Task A artefact merge and before each Task B package.
-- U-01 and U-04 remain blocking; U-05 is decided (D-019). Everything else can proceed in parallel.
+- No unresolved question blocks the Task B frame; U-02, U-03 and U-06–U-08 remain open. U-01, U-04 and U-05 are decided.
 - A risk that materialises becomes a decision record and, if it invalidates an assumption, an update to the assumptions register.
