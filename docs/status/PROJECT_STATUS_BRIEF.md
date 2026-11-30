@@ -2,7 +2,7 @@
 
 **Purpose:** cold-start context for every agent joining the PolisOS programme. Read this before proposing or changing anything.
 **As of:** 2026-11-30
-**Repository:** `C:\Users\User\Desktop\PolisOS\repo` · remote `github.com/Andrei-DanielDinu/polisOS` · worktree clean · 5 commits, all 2026-11-02.
+**Repository:** `C:\Users\User\Desktop\PolisOS\repo` · remote `github.com/Andrei-DanielDinu/polisOS` · branch `codex/national-operating-picture-v1` · worktree clean · 39 commits, latest `8b2b6cd` (D-05).
 
 ---
 
@@ -65,13 +65,13 @@ Docs chapters include: system blueprint, national operating picture, business pl
 
 ## 5. What is missing or unverified
 
-- **Tests:** zero test files. `package.json` exposes only `typecheck`; no test runner, no CI.
-- **No AI/simulation engine:** no forecasting, optimization, agent framework, or economic model. The "debate AI" panel is a static rubric.
+- **Tests:** simulation has 20 passing tests. The web app and services still have no test runner and no CI.
+- **Simulation exists but is synthetic:** D-02–D-04 cover food/water/energy accounting, six coordination modes, seasonality, storage and shocks. No forecasting or optimization engine; the "debate AI" panel is a static rubric.
 - **No real data:** no statistics ingestion, no source registry implementation, no indicators.
-- **No 150-person community model, food/water/energy/housing/labour accounting, or economic baseline** — the current directive's Task B.
+- **150-person model is uncalibrated:** parameters are assumptions, not measurements; B-06 must supply land, water, labour, prices and household data.
 - **No migrations policy in use:** development container applies the Prisma schema on startup; production migrations unreviewed.
 - **No observability, backup/restore drill, accessibility audit, or deployment pipeline.**
-- **No decision/assumption/risk registers in git** (they exist only inside the blueprint prose).
+- **Registers are now in git:** assumptions, decisions, risks and requirements are tracked under `docs/programme/`.
 - **Blueprint not in the repo:** CLAUDE.md/CLAUDE-1.md live beside it, so agents cloning the repo cannot see the governing specification.
 
 ---
