@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Read model for the Phase 1 institution registry.
+/// Mandate fields are flattened for the read API; a separate mandate table
+/// arrives when mandate history is implemented.
+model Institution {
+  id                String    @id @db.Uuid
+  organisationId    String    @db.Uuid
+  name              String
+  mandateSource     String
+  mandateSourceUri  String?
+  mandateScope      String
+  mandateValidFrom  DateTime  @db.Date
+  mandateValidTo    DateTime? @db.Date
+  responsibleBody   String
+  verified          Boolean   @default(false)
+  verifiedAt        DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@map("institutions")
+}
