@@ -53,6 +53,8 @@ If a rule here conflicts with the blueprint, the adopted blueprint section wins.
 
 A change is not done when it compiles. Use `DEFINITION_OF_DONE.md`; every checked item needs evidence (file, test, command output or link). CI is a floor, not the definition.
 
+Before finishing, state the change's effect on `docs/blueprint/INVARIANTS_REGISTER.md`. "No impact" is a valid answer only with a reason.
+
 ## 7. Review and escalation
 
 - Agents may draft, implement and review, but cannot accept their own governance decisions.
