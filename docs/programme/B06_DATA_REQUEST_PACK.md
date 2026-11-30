@@ -2,11 +2,13 @@
 
 | Field | Value |
 |---|---|
-| Status | **Draft — ready to send, nothing requested yet** |
+| Status | **Draft — send pack prepared; nothing sent** |
 | Owner | Hermes (coordination), project owner (signature and legal basis) |
 | Date | 2026-11-30 |
 | Purpose | Turn every Task B gap into a specific, owned request to the institution that actually holds the data |
 | Rule | No personal data is requested. Aggregates only, or a documented legal basis plus consent. |
+| Send pack | [`B06_SEND_PACK.md`](B06_SEND_PACK.md) — recipients, subjects, Romanian body, tracking |
+| Attachments | [`B06_ONEPAGE_RO.md`](B06_ONEPAGE_RO.md), [`B06_DATA_PROTECTION_NOTE_RO.md`](B06_DATA_PROTECTION_NOTE_RO.md) |
 
 ## 1. Principles
 
