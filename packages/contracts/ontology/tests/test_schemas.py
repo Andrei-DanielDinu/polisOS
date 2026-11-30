@@ -34,6 +34,11 @@ class SchemaTests(unittest.TestCase):
             "problem.v1.schema.json",
             "project.v1.schema.json",
             "domain-event.v1.schema.json",
+            "asset.v1.schema.json",
+            "location.v1.schema.json",
+            "policy.v1.schema.json",
+            "process.v1.schema.json",
+            "metric.v1.schema.json",
         ):
             with self.subTest(schema=name):
                 Draft202012Validator.check_schema(load(name))
@@ -48,6 +53,11 @@ class SchemaTests(unittest.TestCase):
                 "problem.v1.schema.json",
                 "project.v1.schema.json",
                 "domain-event.v1.schema.json",
+                "asset.v1.schema.json",
+                "location.v1.schema.json",
+                "policy.v1.schema.json",
+                "process.v1.schema.json",
+                "metric.v1.schema.json",
             )
         ]
         self.assertEqual(len(ids), len(set(ids)))
@@ -193,6 +203,124 @@ class SchemaTests(unittest.TestCase):
         with self.assertRaises(Exception):
             validator(schema).validate(valid)
 
+
+    def test_asset_valid_and_rejects_unknown_kind(self) -> None:
+        schema = load("asset.v1.schema.json")
+        valid = {
+            "id": "77777777-7777-4777-8777-777777777777",
+            "name": "Community storage shed",
+            "kind": "building",
+            "status": "active",
+            "visibility": "restricted",
+            "created_at": NOW,
+        }
+        validator(schema).validate(valid)
+        invalid = dict(valid)
+        invalid["kind"] = "unknown"
+        with self.assertRaises(Exception):
+            validator(schema).validate(invalid)
+
+    def test_location_coordinate_requires_centroid(self) -> None:
+        schema = load("location.v1.schema.json")
+        valid = {
+            "id": "88888888-8888-4888-8888-888888888888",
+            "name": "Commune centre",
+            "kind": "coordinate",
+            "precision": "exact",
+            "country_code": "RO",
+            "centroid": {"lat": 46.07, "lon": 23.57},
+            "created_at": NOW,
+        }
+        validator(schema).validate(valid)
+        invalid = dict(valid)
+        invalid.pop("centroid")
+        with self.assertRaises(Exception):
+            validator(schema).validate(invalid)
+        bad_lat = dict(valid)
+        bad_lat["centroid"] = {"lat": 91, "lon": 23.57}
+        with self.assertRaises(Exception):
+            validator(schema).validate(bad_lat)
+
+    def test_policy_law_requires_legal_basis(self) -> None:
+        schema = load("policy.v1.schema.json")
+        base = {
+            "id": "99999999-9999-4999-8999-999999999999",
+            "title": "Water service coordination",
+            "summary": "Proposal to coordinate water service planning.",
+            "owner_organisation_id": ORG,
+            "instrument": "proposal",
+            "status": "proposed",
+            "created_at": NOW,
+        }
+        validator(schema).validate(base)
+        law = dict(base)
+        law["instrument"] = "law"
+        law["status"] = "approved"
+        with self.assertRaises(Exception):
+            validator(schema).validate(law)
+        law["legal_basis"] = "Law 1/2026"
+        validator(schema).validate(law)
+
+    def test_process_appeal_requires_appeal_step(self) -> None:
+        schema = load("process.v1.schema.json")
+        base = {
+            "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+            "name": "Permit application",
+            "owner_organisation_id": ORG,
+            "version": 1,
+            "status": "draft",
+            "appeal_available": True,
+            "steps": [
+                {
+                    "id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1",
+                    "name": "Submit application",
+                    "order": 1,
+                    "kind": "submission",
+                    "responsible_role": "applicant",
+                }
+            ],
+            "created_at": NOW,
+        }
+        with self.assertRaises(Exception):
+            validator(schema).validate(base)
+        base["steps"].append(
+            {
+                "id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb2",
+                "name": "Appeal decision",
+                "order": 2,
+                "kind": "appeal",
+                "responsible_role": "independent reviewer",
+            }
+        )
+        validator(schema).validate(base)
+
+    def test_metric_rejects_individual_sanction(self) -> None:
+        schema = load("metric.v1.schema.json")
+        base = {
+            "id": "cccccccc-cccc-4ccc-8ccc-cccccccccccc",
+            "name": "Food coverage",
+            "definition": "Share of monthly food demand met from local production.",
+            "owner_organisation_id": ORG,
+            "unit": "ratio",
+            "cadence": "monthly",
+            "value_type": "ratio",
+            "subject_level": "aggregate",
+            "uncertainty": {"method": "range", "value": 0.05},
+            "permitted_interpretation": "Community-level planning only.",
+            "sanction_use": False,
+            "created_at": NOW,
+        }
+        validator(schema).validate(base)
+        individual = dict(base)
+        individual["subject_level"] = "individual"
+        with self.assertRaises(Exception):
+            validator(schema).validate(individual)
+        individual["legal_basis"] = "Consent grant"
+        validator(schema).validate(individual)
+        sanction = dict(base)
+        sanction["sanction_use"] = True
+        with self.assertRaises(Exception):
+            validator(schema).validate(sanction)
 
 if __name__ == "__main__":
     unittest.main()
