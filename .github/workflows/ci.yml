@@ -40,6 +40,22 @@ jobs:
   institution-api:
     name: Institution API
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: polisos
+          POSTGRES_PASSWORD: polisos
+          POSTGRES_DB: polisos_institutions
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U polisos -d polisos_institutions"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://polisos:polisos@localhost:5432/polisos_institutions?schema=public
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -47,7 +63,11 @@ jobs:
           node-version: "22"
           cache: npm
       - name: Install workspace
-        run: npm ci --ignore-scripts --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
+      - name: Generate Prisma client
+        run: npm run db:generate --workspace=@polisos/institution-api
+      - name: Apply migrations
+        run: npm run db:migrate:deploy --workspace=@polisos/institution-api
       - name: Test
         run: npm run test --workspace=@polisos/institution-api
       - name: Typecheck

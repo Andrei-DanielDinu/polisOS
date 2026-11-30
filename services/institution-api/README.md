@@ -1,6 +1,6 @@
 # Institution API (Phase 1 scaffold)
 
-**Status:** Scaffold with audited ingestion. No institution data is loaded by default.
+**Status:** Scaffold with audited ingestion and a Prisma persistence adapter. Defaults to an empty in-memory store.
 **Contract:** `packages/contracts/ontology/institution.v1.schema.json`
 **Port:** 3003
 
@@ -26,11 +26,21 @@ There is **no unauthenticated write**. A registry that invents institutions is w
 6. **Dry run.** `?dry_run=true` validates and reports without storing or writing an audit entry.
 7. **Audit.** Successful ingestion writes one `IngestionRecord` with source, method, actor (`x-actor` header, default `unknown`) and timestamp.
 
-## Why the repository is in-memory
+## Persistence
 
-The running service uses `InMemoryInstitutionRepository`, seeded empty. Restarting loses ingested records and the audit trail. The Prisma model in `prisma/schema.prisma` is validated but **not wired** — no database, generated client or migration. This is deliberate: the rules and contract come before the data layer.
+Default: `InMemoryInstitutionRepository` — empty, and restarting loses ingested records and audit entries.
 
-When persistence is approved, replace the repository implementation; routes and contract stay.
+Set `PERSISTENCE=prisma` (with `DATABASE_URL`) to use `PrismaInstitutionRepository`. Generate the client and apply the migration:
+
+```bash
+npm run db:generate --workspace=@polisos/institution-api
+npm run db:migrate:deploy --workspace=@polisos/institution-api
+PERSISTENCE=prisma DATABASE_URL="postgresql://..." INGEST_TOKEN="..." npm run dev --workspace=@polisos/institution-api
+```
+
+`prisma/migrations/20261130000000_init/migration.sql` creates `institutions` and the append-only `institution_ingestions` audit table.
+
+**What is verified:** the adapter is unit-tested against a fake Prisma client (mapping, duplicates, audit round-trip). CI starts PostgreSQL and applies the migration. **What is not:** no live database was available on the development machine; a real end-to-end run against Postgres is still unverified locally.
 
 ## Contract alignment
 
@@ -48,12 +58,12 @@ INGEST_TOKEN="choose-a-local-token" npm run dev --workspace=@polisos/institution
 cd services/institution-api
 node --import tsx --test tests/*.test.ts
 npx tsc --noEmit -p tsconfig.json
-DATABASE_URL="postgresql://user:pass@localhost:5432/db" npx prisma validate --schema prisma/schema.prisma
+DATABASE_URL="postgresql://user:password@localhost:5432/db" npx prisma validate --schema prisma/schema.prisma
 ```
 
 ## Next
 
 1. B-06 data requests signed and returned.
-2. Prisma adapter plus migrations, preserving the audit trail.
+2. Live PostgreSQL end-to-end test for the Prisma adapter (CI applies the migration; the adapter itself is fake-tested).
 3. Authorization: only a competent body may register or verify an institution.
 4. Human review for `verified: true`; the token is an operator credential, not an authority.
