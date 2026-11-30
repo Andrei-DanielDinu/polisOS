@@ -321,7 +321,7 @@ export function BusinessPlanner() {
     <section className="business-approval-section">
       <div className="business-approval-header"><div><p className="balance-eyebrow">PARCURS ADMINISTRATIV · DE VERIFICAT LOCAL</p><h2>Ce documente și confirmări pot fi necesare</h2><p>Marchează fiecare punct după ce verifici cerința cu emitentul. „Înregistrat” în plan înseamnă doar că ai introdus propriul status și referință; nu verificăm documentul și nu acordăm aprobări.</p></div><span className="approval-progress">{doneApprovals} / {approvalSpecs.length} consemnate sau N/A</span></div>
       <div className="approval-checklist">{approvalSpecs.map((spec) => {
-        const record = plan.approvals.find((item) => item.id === spec.id) ?? { id: spec.id, status: "VERIFY" as const, reference: "", sourceUrl: spec.sourceUrl ?? "" };
+        const record = plan.approvals.find((item) => item.id === spec.id) ?? { id: spec.id, status: "VERIFY" as const, reference: "", sourceUrl: spec.sourceUrl ?? "", documentsDone: [] as string[] };
         return <article className="approval-item" key={spec.id}>
           <div className="approval-item-title"><span>{spec.authority}</span><h3>{spec.title}</h3></div>
           <p>{spec.condition}</p><div className="approval-prepare"><strong>Pregătește / verifică:</strong> {spec.prepare}</div>

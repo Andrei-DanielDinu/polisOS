@@ -60,7 +60,7 @@ The MVP is a genuine, non-trivial scaffold — two services with separate databa
 
 **High**
 
-- **F-01 Web typecheck fails.** Two type errors in `BusinessPlanner.tsx` (`documentsDone` accessed on a union member lacking it). The root `npm run typecheck` stops at the web workspace, so this also masks service checks in CI-like runs.
+- **F-01 Web typecheck fails.** Two type errors in `BusinessPlanner.tsx` (`documentsDone` accessed on a union member lacking it). The root `npm run typecheck` stops at the web workspace, so this also masks service checks in CI-like runs. **Resolved in FIX-03**: the fallback approval record now carries `documentsDone`; root typecheck passes all three workspaces as of 2026-11-30.
 - **F-02 Zero tests.** No unit, integration, contract or permission tests. The README's security and privacy claims are unverified by execution.
 - **F-03 No production migration path.** `prisma db push` in compose is acceptable for development, not for deployed environments; there is no reviewed migration history.
 - **F-04 No deployment/CI.** No pipeline, staging, rollback procedure or secret management. The "nationally accessible" claim is aspirational.
