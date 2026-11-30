@@ -68,7 +68,7 @@ This register implements ADR-015 follow-up 2. It records what each blueprint sec
 | 40 | The System Development Algorithm | **Unresolved** | No artefact implements the loop; the coordination plan is adjacent but not adopted as the algorithm. |
 | 41 | Technology Selection Rule | **Adopted** | ADR-001…ADR-014 record requirement, options and tradeoffs for runtime, events, data, contracts, security and build. |
 | 42 | Microservice Rule | **Adopted** | `docs/architecture/README.md`, two Fastify/Prisma services and shared contracts implement the rule; split rationale is implicit, not recorded. |
-| 43 | Non‑Negotiable Invariants | **Unresolved** | No invariant register or enforcement link; requirements traceability carries NFRs but not these 15 invariants. |
+| 43 | Non-Negotiable Invariants | **Adopted** | `docs/blueprint/INVARIANTS_REGISTER.md` maps all 15 invariants to owner and enforcement; DoD item 16 requires an impact statement. Gap: 0 enforced, 12 partial, 3 not implemented. |
 | 44 | Project North Star | **Unresolved** | No matching artefact; not evaluated against the codebase. |
 | 45 | First Engineering Deliverable | **Unresolved** | No matching artefact; not evaluated against the codebase. |
 | 46 | Guiding Principle | **Unresolved** | No matching artefact; not evaluated against the codebase. |
@@ -101,7 +101,7 @@ This register implements ADR-015 follow-up 2. It records what each blueprint sec
 | 73 | Compute & Infrastructure Governance (NEW in v0.6) | **Unresolved** | No matching artefact; not evaluated against the codebase. |
 | 74 | Reconciling Prior Implementation Work | **Adopted** | `docs/programme/MVP_AUDIT.md` applies audit-and-extract to the existing MVP. |
 
-**Counts:** 77 entries (0, 0.1, 0.2, 1–74) — **12 adopted**, **65 unresolved**. §§31–43 adjudicated 2026-11-30; §36–§37 adopted 2026-11-30 (D-023). §38.1 is treated as a subsection of §38; the unnumbered closing sections are excluded.
+**Counts:** 77 entries (0, 0.1, 0.2, 1–74) — **13 adopted**, **64 unresolved**. §§31–43 adjudicated 2026-11-30; §36–§37 adopted via D-023; §43 adopted via D-024. §38.1 is treated as a subsection of §38; the unnumbered closing sections are excluded.
 
 ## 3. v0.1 sections
 

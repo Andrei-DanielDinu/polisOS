@@ -34,7 +34,8 @@ jobs:
             DEFINITION_OF_DONE.md \
             docs/status/PROJECT_STATUS_BRIEF.md \
             docs/blueprint/SECTION_REGISTER.md \
-            docs/blueprint/ADJUDICATION_31_43.md; do
+            docs/blueprint/ADJUDICATION_31_43.md \
+            docs/blueprint/INVARIANTS_REGISTER.md; do
             test -s "$f" || { echo "missing or empty: $f"; exit 1; }
           done
       - name: No conflict markers

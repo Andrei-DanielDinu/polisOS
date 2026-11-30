@@ -24,6 +24,7 @@ Copy this into the pull request description and fill the evidence column. Mark `
 | 13 | Documentation updated | Path changed, or "no doc impact" with reason |
 | 14 | Audit requirements defined | Event/audit record, or explicit "no audit impact" |
 | 15 | Operational requirements defined | Health check, logs, rollback note |
+| 16 | Invariant impact assessed | Link to affected `docs/blueprint/INVARIANTS_REGISTER.md` rows, or "no impact" with reason |
 
 ## 2. Evidence standard
 

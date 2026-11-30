@@ -82,7 +82,7 @@ No quantitative threshold is set in this charter; thresholds belong to the artef
 
 ## 8. Dependencies and blockers
 
-- Blueprint is committed (`docs/blueprint/`); section register populated (12 adopted, 65 unresolved); §§31–43 adjudication accepted (D-022); §36–§37 adopted (D-023).
+- Blueprint is committed (`docs/blueprint/`); section register populated (13 adopted, 64 unresolved); §§31–43 adjudication accepted (D-022); §36–§37 adopted (D-023); §43 adopted (D-024).
 - Section register is not fully adjudicated; unresolved sections cannot govern work.
 - Claude Code and Codex unavailable (billing/usage limits); Qwen is chat-only.
 - Task B evidence requires a source ledger before any number is drafted — ledger exists and is in use.
