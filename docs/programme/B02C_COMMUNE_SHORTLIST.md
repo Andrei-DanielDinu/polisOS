@@ -55,6 +55,8 @@ Investigate **Ohaba, Râmeț and Ponor** in that order. They meet the settlement
 
 This is not a selection. Land price, ownership, vacant housing, water yield, soil and local willingness are unverified and can reverse the order.
 
+First field pack: [B-06/Ohaba](B06_OHABA_FIELD_PACK.md), targeting Secășel (147 residents).
+
 ## 6. Field verification checklist
 
 For each of the top three:

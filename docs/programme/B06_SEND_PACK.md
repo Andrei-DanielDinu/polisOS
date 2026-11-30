@@ -22,6 +22,8 @@
 
 County-level and basin-level requests (INS, ABA, DEER, APIA, OCPI, Romsilva, AJOFM, DSP, ISJ) can be prepared now; they still need the owner’s signature and verified contacts.
 
+Candidate 1 field pack: [`B06_OHABA_FIELD_PACK.md`](B06_OHABA_FIELD_PACK.md) — Ohaba/Secășel, not selected.
+
 ## 3. Recipient matrix — Wave 1
 
 | DR | Institution | Why them | Channel | Contact verified? | Status |
