@@ -19,7 +19,7 @@ This document reconciles the two: it places the MVP under §74, states where the
 | Phase | State | Evidence | Next step |
 |---|---|---|---|
 | 0 — Ontology | **Complete (schemas)** | All 22 ontology entities plus Asset, Location, Process and Metric have v1 JSON Schemas in `packages/contracts/ontology/` | Runtime enforcement in services; additional operating-picture entities only when needed |
-| 1 — Institution registry | **Scaffold (read-only)** | `services/institution-api/` with empty in-memory repository, contract-validated read path and Prisma model (not wired) | Populate through B-06 sources with attribution and verification; add ingestion and audit trail |
+| 1 — Institution registry | **Scaffold + audited ingestion** | `services/institution-api/`: empty in-memory store, token-gated ingestion, runtime contract validation, provenance rule, dry-run and audit trail; Prisma model not wired | Persist via Prisma adapter; populate through B-06 sources with human verification |
 | 2 — Process registry | **Partial** | `problem-api` and `project-api` implement one problem/project workflow | Generalise to a registry of permits, approvals, obligations and appeals |
 | 3 — Public transparency | **Not started** | No budget/procurement/KPI/audit dashboards | Transparency views backed by audit events |
 | 4 — Citizen interface | **Partial** | `apps/web` exposes problem and project flows | Extend only as Phase 1–3 data becomes real |

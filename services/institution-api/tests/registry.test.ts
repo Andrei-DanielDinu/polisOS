@@ -44,7 +44,8 @@ test("health reports read-only phase 1", async (t) => {
     status: "ok",
     service: "institution-api",
     phase: 1,
-    mode: "read-only"
+    mode: "read-only",
+    ingestion: "disabled"
   });
 });
 
