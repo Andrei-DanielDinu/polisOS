@@ -29,6 +29,7 @@
 | D-018 | 2026-11-30 | Unknown section applicability defaults to "unresolved"; unresolved sections cannot govern work. | Assume blueprint sections apply by default | Project owner | Low | Accepted | ADR-015 |
 | D-019 | 2026-11-30 | Trunk-based development with short-lived package branches: `main` is the integration branch; Task A finishes on the current branch, merges via PR, then each atomic package gets `programme/<id>-<slug>` with its own PR. No long-lived parallel branch. | Long-lived programme branch; direct commits to main; per-domain branches | Project owner | Medium | Accepted | U-05; coordination plan |
 | D-020 | 2026-11-30 | The 150-person reference community is **rural**. B-01 evaluates two candidates — Alba and Ialomița — and selects the working setting for B-02 based on land, water, food and data feasibility. Peri-urban Ilfov is not the initial MVP setting (land cost), but remains a documented comparator. | Peri-urban Ilfov; single rural county without comparison | Project owner | Medium | Accepted | U-01; owner decision 2026-11-30 |
+| D-021 | 2026-11-30 | Simulation outputs (D-02–D-04) are **structural, not predictive**. No pilot, land purchase, investment or public feasibility claim is authorised on them; proceed to B-06 calibration and non-calibration-dependent architecture. | Treat model output as feasibility evidence | Project owner | High | Proposed (D-05) | D-05 decision report; claim ledger C1–C9 |
 
 ## Superseded or replaced
 
